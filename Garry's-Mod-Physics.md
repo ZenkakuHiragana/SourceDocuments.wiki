@@ -100,8 +100,10 @@ M<sub>pi</sub> = 0.0254 is a unit conversion value from inches to meters.
 The drag force 𝑭 is  
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-𝑭 = M<sub>pi</sub> ⋅ 0.5 ⋅ 𝜌𝐶[𝑲 ⋅ (𝑻𝒗)<sub>abs</sub>]𝑚𝒗
- = M<sub>pi</sub>³ ⋅ 0.5 ⋅ 𝜌𝐶[𝑺<sub>𝑝</sub> ⋅ (𝑻𝒗)<sub>abs</sub>]𝒗  
+𝑭 = M<sub>pi</sub> ⋅ 0.5 ⋅ 𝜌𝐶[𝑲 ⋅ (𝑻𝒗)<sub>abs</sub>]𝑚𝒗  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&thinsp;&thinsp;
+= M<sub>pi</sub>³ ⋅ 0.5 ⋅ 𝜌𝐶[𝑺<sub>𝑝</sub> ⋅ (𝑻𝒗)<sub>abs</sub>]𝒗  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝐶 is the drag coefficient, which can be set by PhysObj:SetDragCoefficient()  
