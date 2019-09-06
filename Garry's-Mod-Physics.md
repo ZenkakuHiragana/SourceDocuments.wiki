@@ -97,7 +97,7 @@ Using 𝑺<sub>𝑝</sub>, a constant value 𝑲 to calculate the drag is
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 M<sub>pi</sub> = 0.0254 is a unit conversion value from inches to meters.
 
-The drag force 𝑭 is  
+According to [this][VPhysics], the drag force 𝑭 is  
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝑭 = M<sub>pi</sub> ⋅ 0.5 ⋅ 𝜌𝐶[𝑲 ⋅ (𝑻𝒗)<sub>abs</sub>]𝑚𝒗  
@@ -110,7 +110,10 @@ The drag force 𝑭 is
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-(There's no function to get it, why??).
+(There's no function to get it, why??).  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 The default value is 1.  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -124,14 +127,14 @@ The default value is 1.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-(𝑻𝒗)<sub>abs</sub> = (|𝑥|, |𝑦|, |𝑧|) (𝑻𝒗 = (𝑥, 𝑦, 𝑧))
+(𝑻𝒗)<sub>abs</sub> = (|𝑥|, |𝑦|, |𝑧|)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+( 𝑻𝒗 = (𝑥, 𝑦, 𝑧) )
 
 According to [this][Dimensions], 1 **foot** is 16 Hammer Units so there’s no place for inches or meters.  
 However, the unit conversion value M<sub>pi</sub> is still needed.
 
-A strange fact: The unit of *Linear Drag* appears in PhysObj:OutputDebugInfo() is **meters**.
-
-Reference: [Source VPhysics on GitHub][VPhysics]
+- A strange fact: The unit of *Linear Drag* appears in PhysObj:OutputDebugInfo() is **meters**.
 
 <h2 id="angular_drag">Angular Drag</h2>
 
@@ -206,8 +209,9 @@ Both values have units of kg.
 <h3 id="vehicles_acceleration">Acceleration Force</h3>
 
 According to [this][Vehicle Acceleration], the acceleration force 𝐹 is the following:  
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-𝐹 = 𝐹<sub>𝑏</sub> ∑𝜏<sub>𝑖</sub>𝑟<sub>𝑖</sub>  
+𝐹 = 𝐹<sub>𝑏</sub> ∑ 𝜏<sub>𝑖</sub>𝑟<sub>𝑖</sub>  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝐹<sub>𝑏</sub> = ( 60W<sub>hp</sub> 𝛾𝐻𝜂<sub>𝑔</sub>(𝑘)𝜂<sub>𝑎</sub> ) / ( 2𝜋𝜔<sub>max</sub> )  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -227,7 +231,7 @@ According to [this][Vehicle Acceleration], the acceleration force 𝐹 is the fo
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝐻 : Horse power of the engine  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-W<sub>hp</sub> = 745 : Watt per horse power
+W<sub>hp</sub> = 745 : Watt per horse power  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝜂<sub>𝑔</sub>(𝑘) : Gear ratio at 𝑘-th gear  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -236,8 +240,10 @@ W<sub>hp</sub> = 745 : Watt per horse power
 𝜔<sub>max</sub> : Maximum engine RPM  
 
 If a desired acceleration 𝑎<sub>ref</sub> (or a desired acceleration force 𝐹<sub>ref</sub> = 𝑚𝑎<sub>ref</sub>) is given, the throttle 𝛾 will be the following:  
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝛾 = 𝐹<sub>ref</sub> / 𝐹<sub>max</sub> = 𝑚𝑎<sub>ref</sub> / 𝐹<sub>max</sub>  
+
 Note that the direction of 𝐹 is always the forward vector of the vehicle (Vehicle:GetAngles():Forward()).
 
 <h3 id="vehicles_parameters">Vehicle Parameters</h3>
