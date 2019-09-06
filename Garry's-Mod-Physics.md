@@ -68,7 +68,7 @@ If you want the prop have a velocity 𝒗₀ by running PhysObj:ApplyForceCenter
 <h2 id="gravity">Gravity</h2>
 
 If PhysObj:IsGravityEnabled() returns true, the gravity is applied to the prop.
-The gravitational acceleration is 𝒈 = physenv.GetGravity() and its unit is Hammer Units / seconds².
+The gravitational acceleration is 𝒈 = physenv.GetGravity() and its unit is Hammer Units / second².
 
 <h2 id="drag">Drag</h2>
 
