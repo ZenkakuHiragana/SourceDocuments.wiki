@@ -211,12 +211,9 @@ Both values have units of kg.
 According to [this][Vehicle Acceleration], the acceleration force 𝐹 is the following:  
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-𝐹 = 𝐹<sub>𝑏</sub> ∑ 𝜏<sub>𝑖</sub>𝑟<sub>𝑖</sub>  
+![Vehicle Acceleration Sum]  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-𝐹<sub>𝑏</sub> = ( 60W<sub>hp</sub> 𝛾𝐻𝜂<sub>𝑔</sub>(𝑘)𝜂<sub>𝑎</sub> ) / ( 2𝜋𝜔<sub>max</sub> )  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp;&thinsp;
-= 22350 ⋅ ( 𝛾𝐻𝜂<sub>𝑔</sub>(𝑘)𝜂<sub>𝑎</sub> ) / ( 2𝜋𝜔<sub>max</sub> )
+![Vehicle Acceleration Fb]  
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝑛<sub>𝑤</sub> : Wheels per axle  
@@ -242,15 +239,16 @@ W<sub>hp</sub> = 745 : Watt per horse power
 If a desired acceleration 𝑎<sub>ref</sub> (or a desired acceleration force 𝐹<sub>ref</sub> = 𝑚𝑎<sub>ref</sub>) is given, the throttle 𝛾 will be the following:  
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-𝛾 = 𝐹<sub>ref</sub> / 𝐹<sub>max</sub> = 𝑚𝑎<sub>ref</sub> / 𝐹<sub>max</sub>  
+![Vehicle Desired Throttle]  
 
+where 𝐹<sub>max</sub> is 𝐹(𝛾 = 1).  
 Note that the direction of 𝐹 is always the forward vector of the vehicle (Vehicle:GetAngles():Forward()).
 
 <h3 id="vehicles_parameters">Vehicle Parameters</h3>
 
 In this section, `params` means Vehicle:GetVehicleParameters().  
 There's some facts I've found:  
-- 𝑘<sub>𝑔</sub> = `params.body.addGravity` is a multiplier to the gravitational force 𝑚𝒈.  
+- `params.body.addGravity` = 𝑘<sub>𝑔</sub> is a multiplier to the gravitational force 𝑚𝒈.  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 *Actual gravitational force* = 𝑘<sub>𝑔</sub>𝑚𝒈  
 
@@ -261,3 +259,6 @@ There's some facts I've found:
 [Angular Constant]: https://github.com/DrChat/Gmod-vphysics/blob/master/src/Physics_Object.cpp#L1246-L1251 "Gmod-vphysics/Physics_Object.cpp at master - DrChat/Gmod-vphysics"
 [Angular Acceleration]: https://github.com/DrChat/Gmod-vphysics/blob/master/src/Physics_DragController.cpp#L68-L80 "Gmod-vphysics/Physics_DragController.cpp at master - DrChat/Gmod-vphysics"
 [Vehicle Acceleration]: https://github.com/DrChat/Gmod-vphysics/blob/master/src/Physics_VehicleController.cpp#L563-L575 "Gmod-vphysics/Physics_VehicleController.cpp at master - DrChat/Gmod-vphysics"
+[Vehicle Acceleration Sum]: https://chart.apis.google.com/chart?cht=tx&chl=\displaystyle%20F=F_b\sum_{i=1}^{n_a}\tau_i%20r_i "F = F_b ∑ τ_i r_i"
+[Vehicle Acceleration Fb]: https://chart.apis.google.com/chart?cht=tx&chl=\begin{eqnarray}F_b%26=%26\frac{60\mathrm{W_{hp}}\gamma%20H\eta_g(k)\eta_a}{2\pi\omega_\mathrm{max}}%5C%5C%26=%2622350\cdot\frac{\gamma%20H\eta_g(k)\eta_a}{2\pi\omega_\mathrm{max}}\end{eqnarray} "F_b = ( 60W_hp γ H η_g(k) η_a ) / ( 2π ω_max ) = 22350⋅( γ H η_g(k) η_a ) / ( 2π ω_max ) "
+[Vehicle Desired Throttle]: https://chart.apis.google.com/chart?cht=tx&chl=\displaystyle%20\gamma=\frac{F_{\mathrm{ref}}}{F_{\mathrm{max}}}=\frac{ma_{\mathrm{ref}}}{F_{\mathrm{max}}} "γ = F_ref / F_max = ( m a_ref ) / F_max"
