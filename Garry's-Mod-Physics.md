@@ -1,0 +1,255 @@
+This document describes how physics works in Garry's Mod.  
+
+## Contents
+
+1. [Units used in Source Engine](#units)
+2. [Definitions of common variables](#definitions)
+3. [Force](#force)
+4. [Gravity](#gravity)
+5. [Drag](#drag)
+6. [Angular Drag](#angular_drag)
+7. [Stress](#stress)
+8. [Vehicles](#vehicles)
+    1. [Acceleration Force](#vehicles_acceleration)
+    2. [Vehicle Parameters](#vehicles_parameters)
+---
+<h2 id="units">Units used in Source Engine</h2>
+
+Here is a table of units used in Source Engine.
+
+|     Name     | Dimension |             Unit              |
+|     ---      |    ---    |             ---               |
+| Length       | L         | Hammer Units                  |
+| Time         | T         | seconds                       |
+| Mass         | M         | kg                            |
+| Acceleration | LT⁻²      | Hammer Units / second²        |
+| Force        | MLT⁻²     | kg ⋅ (Hammer Units / second²) |
+| Impulse      | MLT⁻¹     | kg ⋅ (Hammer Units / second)  |
+| Density      | ML⁻³      | kg / Hammer Units³            |
+
+<h2 id="definitions">Definitions of common variables</h2>
+
+These symbols are used over this article.
+
+| Symbol | Value | Unit | Remarks |
+|  ---   |  ---  | ---  |   ---   |
+| 𝑚 | PhysObj:GetMass()          | kg                    ||
+| 𝑡 | CurTime()                  | seconds                ||
+| 𝛥𝑡 | FrameTime()               | seconds                ||
+| 𝜌 | physenv.GetAirDensity()    | kg / Hammer Units³     | Default is 2 |
+| 𝒈 | physenv.GetGravity()       | Hammer Units / second² | Default is (0, 0, −600) |
+| 𝒙 | PhysObj:GetPos()           | Hammer Units           ||
+| 𝒗 | PhysObj:GetVelocity()      | Hammer Units / second  ||
+| 𝜽 | PhysObj:GetAngles()        | degrees                ||
+| 𝝎 | PhysObj:GetAngleVelocity() | degrees / second       | Validation is required about units |
+
+<h2 id="force">Force</h2>
+
+PhysObj:ApplyForceCenter( 𝑰 ) actually takes an impulse 𝑰 as its argument.  
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝑰 = 𝑚𝒗 = 𝑭𝛥𝑡  
+
+Once it is executed, the velocity is added by 𝛥𝒗  
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝛥𝒗 = 𝑰 / 𝑚  
+
+If you want to accelerate the prop by an acceleration 𝒂 by running PhysObj:ApplyForceCenter( 𝑰 ) every 𝛥𝑡 seconds, the impulse 𝑰 should be the following:  
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝑰 = 𝑚𝒂𝛥𝑡  
+
+If you want the prop have a velocity 𝒗₀ by running PhysObj:ApplyForceCenter( 𝑰 ) once, the impulse 𝑰 should be the following:  
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝑰 = 𝑚(𝒗₀ − 𝒗)  
+
+<h2 id="gravity">Gravity</h2>
+
+If PhysObj:IsGravityEnabled() returns true, the gravity is applied to the prop.
+The gravitational acceleration is 𝒈 = physenv.GetGravity() and its unit is Hammer Units / seconds².
+
+<h2 id="drag">Drag</h2>
+
+If PhysObj:IsDragEnabled() returns true, the drag is applied to the prop.
+
+According to [Valve Developer Wiki][PHYCollision], 
+A ratio of the projected area for each axis is stored as `dragAxisAreas` in `compactsurfaceheader_t` structure, in the prop's phy file.
+
+The projected area for each axis 𝑺<sub>𝑝</sub> = (𝑠<sub>𝑝𝑥</sub>, 𝑠<sub>𝑝𝑦</sub>, 𝑠<sub>𝑝𝑧</sub>) is:  
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝑺<sub>𝑝</sub> = (𝛽<sub>𝑥</sub>𝑠₀<sub>𝑥</sub>, 𝛽<sub>𝑧</sub>𝑠₀<sub>𝑦</sub>, 𝛽<sub>𝑦</sub>𝑠₀<sub>𝑧</sub>)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝜷 = (𝛽<sub>𝑥</sub>, 𝛽<sub>𝑦</sub>, 𝛽<sub>𝑧</sub>) the value of `dragAxisAreas`.
+Note that 𝛽<sub>𝑦</sub> and 𝛽<sub>𝑧</sub> are swapped in 𝑺<sub>𝑝</sub>.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝑺₀ = (𝑠₀<sub>𝑥</sub>, 𝑠₀<sub>𝑦</sub>, 𝑠₀<sub>𝑧</sub>) is the projected area of the AABB of the prop for each axis.  
+
+Using 𝑺<sub>𝑝</sub>, a constant value 𝑲 to calculate the drag is  
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝑲 = M<sub>pi</sub>² ⋅ 𝑺<sub>𝑝</sub> / 𝑚  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+M<sub>pi</sub> = 0.0254 is a unit conversion value from inches to meters.
+
+The drag force 𝑭 is  
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝑭 = M<sub>pi</sub> ⋅ 0.5 ⋅ 𝜌𝐶[𝑲 ⋅ (𝑻𝒗)<sub>abs</sub>]𝑚𝒗
+ = M<sub>pi</sub>³ ⋅ 0.5 ⋅ 𝜌𝐶[𝑺<sub>𝑝</sub> ⋅ (𝑻𝒗)<sub>abs</sub>]𝒗  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝐶 is the drag coefficient, which can be set by PhysObj:SetDragCoefficient()  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(There's no function to get it, why??).
+The default value is 1.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝑻 is the transform matrix of the prop, retrieved by PhysObj:GetPositionMatrix().  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝑻𝒗 can be easily retrieved by PhysObj:WorldToLocal(PhysObj:GetVelocity()).  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(𝑻𝒗)<sub>abs</sub> means each element is positive.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(𝑻𝒗)<sub>abs</sub> = (|𝑥|, |𝑦|, |𝑧|) (𝑻𝒗 = (𝑥, 𝑦, 𝑧))
+
+According to [this][Dimensions], 1 **foot** is 16 Hammer Units so there’s no place for inches or meters.  
+However, the unit conversion value M<sub>pi</sub> is still needed.
+
+A strange fact: The unit of *Linear Drag* appears in PhysObj:OutputDebugInfo() is **meters**.
+
+Reference: [Source VPhysics on GitHub][VPhysics]
+
+<h2 id="angular_drag">Angular Drag</h2>
+
+**Validation is required.**
+
+According to [this][Angular Constant], a constant vector to calculate the angular drag 𝑺<sub>𝑎</sub> is:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝑲<sub>𝑎</sub> = (𝑘<sub>𝑎𝑥</sub>, 𝑘<sub>𝑎𝑦</sub>, 𝑘<sub>𝑎𝑧</sub>)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝑘<sub>𝑎𝑥</sub> = 
+𝑓(𝐽<sub>𝑥</sub>, 𝐴<sub>𝑥</sub> / 2, 𝐴<sub>𝑦</sub> / 2, 𝐴<sub>𝑧</sub> / 2) + 
+𝑓(𝐽<sub>𝑥</sub>, 𝐴<sub>𝑥</sub> / 2, 𝐴<sub>𝑧</sub> / 2, 𝐴<sub>𝑦</sub> / 2)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝑘<sub>𝑎𝑦</sub> = 
+𝑓(𝐽<sub>𝑦</sub>, 𝐴<sub>𝑦</sub> / 2, 𝐴<sub>𝑥</sub> / 2, 𝐴<sub>𝑧</sub> / 2) + 
+𝑓(𝐽<sub>𝑦</sub>, 𝐴<sub>𝑦</sub> / 2, 𝐴<sub>𝑧</sub> / 2, 𝐴<sub>𝑥</sub> / 2)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝑘<sub>𝑎𝑧</sub> = 
+𝑓(𝐽<sub>𝑧</sub>, 𝐴<sub>𝑧</sub> / 2, 𝐴<sub>𝑥</sub> / 2, 𝐴<sub>𝑦</sub> / 2) + 
+𝑓(𝐽<sub>𝑧</sub>, 𝐴<sub>𝑧</sub> / 2, 𝐴<sub>𝑦</sub> / 2, 𝐴<sub>𝑥</sub> / 2)  
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝑓(𝐽, 𝑥, 𝑦, 𝑧) = 𝐽(𝑥³𝑦² / 3 + 𝑥𝑦⁴ / 2 + 𝑥𝑦²𝑧²)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝑱 = (𝐽<sub>𝑥</sub>, 𝐽<sub>𝑦</sub>, 𝐽<sub>𝑧</sub>) is the rotation inertia of the prop for each axis,  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+retrieved by PhysObj:GetInertia().  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝑨 = (𝐴<sub>𝑥</sub>, 𝐴<sub>𝑦</sub>, 𝐴<sub>𝑧</sub>) is the dimensions of AABB of the prop,  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+which is the difference between two returning values of PhysObj:GetAABB().
+
+According to [this][Angular Acceleration], Angular acceleration by drag 𝜶 is the following:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝜶 = −𝝎[𝜌𝐶<sub>𝑎</sub>(𝝎<sub>abs</sub> ⋅ 𝑲<sub>𝑎</sub>)]𝛥𝑡  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝐶<sub>𝑎</sub> is the angular drag coefficient, can be set by PhysObj:SetAngleDragCoefficient().  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(There's no function to get it, either.  why??)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+The default value is 1.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝝎<sub>abs</sub> means each element of 𝝎 is positive.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝝎<sub>abs</sub> = (|𝜔<sub>𝑥</sub>|, |𝜔<sub>𝑦</sub>|, |𝜔<sub>𝑧</sub>|)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+(𝝎 = (𝜔<sub>𝑥</sub>, 𝜔<sub>𝑦</sub>, 𝜔<sub>𝑧</sub>))
+
+<h2 id="stress">Stress</h2>
+
+PhysObj:GetStress() returns two value: an external stress 𝜎<sub>𝑒</sub> and an internal stress 𝜎<sub>𝑖</sub>.
+Both values have units of kg.
+𝜎<sub>𝑒</sub> means a **giving** force to others, 𝜎<sub>𝑖</sub> means a **receiving** force from others.
+
+<h2 id="vehicles">Vehicles</h2>
+
+<h3 id="vehicles_acceleration">Acceleration Force</h3>
+
+According to [this][Vehicle Acceleration], the acceleration force 𝐹 is the following:  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝐹 = 𝐹<sub>𝑏</sub> ∑𝜏<sub>𝑖</sub>𝑟<sub>𝑖</sub>  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝐹<sub>𝑏</sub> = ( 60W<sub>hp</sub> 𝛾𝐻𝜂<sub>𝑔</sub>(𝑘)𝜂<sub>𝑎</sub> ) / ( 2𝜋𝜔<sub>max</sub> )  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&thinsp;
+= 22350 ⋅ ( 𝛾𝐻𝜂<sub>𝑔</sub>(𝑘)𝜂<sub>𝑎</sub> ) / ( 2𝜋𝜔<sub>max</sub> )
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝑛<sub>𝑤</sub> : Wheels per axle  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝑛<sub>𝑎</sub> : Number of axles  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝜏<sub>𝑖</sub> : Torque factor of 𝑖-th axle  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝑟<sub>𝑖</sub> : Radius of wheels of 𝑖-th axle  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝛾 : Throttle (−1 ≤ 𝛾 ≤ 1)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝐻 : Horse power of the engine  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+W<sub>hp</sub> = 745 : Watt per horse power
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝜂<sub>𝑔</sub>(𝑘) : Gear ratio at 𝑘-th gear  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝜂<sub>𝑎</sub> : Axle ratio  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝜔<sub>max</sub> : Maximum engine RPM  
+
+If a desired acceleration 𝑎<sub>ref</sub> (or a desired acceleration force 𝐹<sub>ref</sub> = 𝑚𝑎<sub>ref</sub>) is given, the throttle 𝛾 will be the following:  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝛾 = 𝐹<sub>ref</sub> / 𝐹<sub>max</sub> = 𝑚𝑎<sub>ref</sub> / 𝐹<sub>max</sub>  
+Note that the direction of 𝐹 is always the forward vector of the vehicle (Vehicle:GetAngles():Forward()).
+
+<h3 id="vehicles_parameters">Vehicle Parameters</h3>
+
+In this section, `params` means Vehicle:GetVehicleParameters().  
+There's some facts I've found:  
+- 𝑘<sub>𝑔</sub> = `params.body.addGravity` is a multiplier to the gravitational force 𝑚𝒈.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+*Actual gravitational force* = 𝑘<sub>𝑔</sub>𝑚𝒈  
+
+
+[PHYCollision]: https://developer.valvesoftware.com/wiki/PHY#Collision_data_sections "PHY - Valve Developer Community"
+[Dimensions]: https://developer.valvesoftware.com/wiki/Dimensions "Dimensions - Valve Developer Community"
+[VPhysics]: https://github.com/DrChat/Gmod-vphysics/blob/master/src/Physics_Object.cpp#L1226-L1253 "Gmod-vphysics/Physics_Object.cpp at master - DrChat/Gmod-vphysics"
+[Angular Constant]: https://github.com/DrChat/Gmod-vphysics/blob/master/src/Physics_Object.cpp#L1246-L1251 "Gmod-vphysics/Physics_Object.cpp at master - DrChat/Gmod-vphysics"
+[Angular Acceleration]: https://github.com/DrChat/Gmod-vphysics/blob/master/src/Physics_DragController.cpp#L68-L80 "Gmod-vphysics/Physics_DragController.cpp at master - DrChat/Gmod-vphysics"
+[Vehicle Acceleration]: https://github.com/DrChat/Gmod-vphysics/blob/master/src/Physics_VehicleController.cpp#L563-L575 "Gmod-vphysics/Physics_VehicleController.cpp at master - DrChat/Gmod-vphysics"
