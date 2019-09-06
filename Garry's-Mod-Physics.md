@@ -158,7 +158,7 @@ According to [this][Angular Constant], a constant vector to calculate the angula
 𝑓(𝐽<sub>𝑧</sub>, 𝐴<sub>𝑧</sub> / 2, 𝐴<sub>𝑦</sub> / 2, 𝐴<sub>𝑥</sub> / 2)  
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-𝑓(𝐽, 𝑥, 𝑦, 𝑧) = 𝐽(𝑥³𝑦² / 3 + 𝑥𝑦⁴ / 2 + 𝑥𝑦²𝑧²)  
+𝑓(𝐽, 𝑥, 𝑦, 𝑧) = (𝑥³𝑦² / 3 + 𝑥𝑦⁴ / 2 + 𝑥𝑦²𝑧²) / 𝐽  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝑱 = (𝐽<sub>𝑥</sub>, 𝐽<sub>𝑦</sub>, 𝐽<sub>𝑧</sub>) is the rotation inertia of the prop for each axis,  
