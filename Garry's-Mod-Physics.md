@@ -127,7 +127,7 @@ Using 𝑺<sub>𝑝</sub>, a constant value 𝑲 to calculate the drag is
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 M<sub>pi</sub> = 0.0254 is a unit conversion value from inches to meters.
 
-According to [this][VPhysics], the drag 𝑭 is  
+The drag 𝑭 is  
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝑭 = M<sub>pi</sub> ⋅ 0.5 ⋅ 𝜌𝐶[𝑲 ⋅ (𝑻𝒗)<sub>abs</sub>]𝑚𝒗  
@@ -161,14 +161,19 @@ The default value is 1.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 ( 𝑻𝒗 = (𝑥, 𝑦, 𝑧) )
 
-According to [this][Dimensions], 1 **foot** is 16 Hammer Units so there’s no place for inches or meters.  
+[This][Dimensions] says that 1 **foot** is 16 Hammer Units so there’s no place for inches or meters.  
 However, the unit conversion value M<sub>pi</sub> is still needed.
 
 - A strange fact: The unit of *Linear Drag* appears in PhysObj:OutputDebugInfo() is **meters**, not Hammer Units.
+### References
+- [LeakNet/physics_object.cpp at master - UAVXP/LeakNet](https://github.com/UAVXP/LeakNet/blob/master/vphysics/physics_object.cpp#L110-L124)
+- [Gmod-vphysics/Physics_Object.cpp at master - DrChat/Gmod-vphysics](https://github.com/DrChat/Gmod-vphysics/blob/master/src/Physics_Object.cpp#L1226-L1253)
+- [Gmod-vphysics/CPhysicsObject.cpp at master - Jcw87/Gmod-vphysics](https://github.com/Jcw87/Gmod-vphysics/blob/master/src/CPhysicsObject.cpp#L687-L697)
+- [Gmod-vphysics/CPhysicsDragController.cpp at master - Jcw87/Gmod-vphysics](https://github.com/Jcw87/Gmod-vphysics/blob/master/src/CPhysicsDragController.cpp#L52-L60)
 
 <h2 id="angular_drag">Angular Drag</h2>
 
-According to [this][Angular Constant], a constant vector to calculate the angular drag 𝑺<sub>𝑎</sub> is:
+A constant vector to calculate the angular drag 𝑺<sub>𝑎</sub> is:
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝑲<sub>𝑎</sub> = (𝑘<sub>𝑎𝑥</sub>, 𝑘<sub>𝑎𝑦</sub>, 𝑘<sub>𝑎𝑧</sub>)  
@@ -201,7 +206,7 @@ is the half dimensions of AABB of the prop.
 𝜷 = (𝛽<sub>𝑥</sub>, 𝛽<sub>𝑧</sub>, 𝛽<sub>𝑦</sub>) is the value of `dragAxisAreas`.
 
 **Validation is required.**  
-According to [this][Angular Acceleration], Angular acceleration by drag 𝜶 is the following:
+The angular acceleration by drag 𝜶 is the following:
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝜶 = −𝝎[𝜌𝐶<sub>𝑎</sub>(𝝎<sub>abs</sub> ⋅ 𝑲<sub>𝑎</sub>)]  
@@ -224,6 +229,10 @@ The default value is 1.
 𝝎<sub>abs</sub> = (|𝜔<sub>𝑥</sub>|, |𝜔<sub>𝑦</sub>|, |𝜔<sub>𝑧</sub>|)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 (𝝎 = (𝜔<sub>𝑥</sub>, 𝜔<sub>𝑦</sub>, 𝜔<sub>𝑧</sub>))
+
+### References
+- [Gmod-vphysics/Physics_Object.cpp at master - DrChat/Gmod-vphysics](https://github.com/DrChat/Gmod-vphysics/blob/master/src/Physics_Object.cpp#L1246-L1251)
+- [Gmod-vphysics/CPhysicsDragController.cpp at master - Jcw87/Gmod-vphysics](https://github.com/Jcw87/Gmod-vphysics/blob/master/src/CPhysicsDragController.cpp#L61-L73)
 
 <h2 id="stress">Stress</h2>
 
@@ -282,9 +291,6 @@ There's some facts I've found:
 
 [PHYCollision]: https://developer.valvesoftware.com/wiki/PHY#Collision_data_sections "PHY - Valve Developer Community"
 [Dimensions]: https://developer.valvesoftware.com/wiki/Dimensions "Dimensions - Valve Developer Community"
-[VPhysics]: https://github.com/DrChat/Gmod-vphysics/blob/master/src/Physics_Object.cpp#L1226-L1253 "Gmod-vphysics/Physics_Object.cpp at master - DrChat/Gmod-vphysics"
-[Angular Constant]: https://github.com/DrChat/Gmod-vphysics/blob/master/src/Physics_Object.cpp#L1246-L1251 "Gmod-vphysics/Physics_Object.cpp at master - DrChat/Gmod-vphysics"
-[Angular Acceleration]: https://github.com/DrChat/Gmod-vphysics/blob/master/src/Physics_DragController.cpp#L68-L80 "Gmod-vphysics/Physics_DragController.cpp at master - DrChat/Gmod-vphysics"
 [Vehicle Acceleration]: https://github.com/DrChat/Gmod-vphysics/blob/master/src/Physics_VehicleController.cpp#L563-L575 "Gmod-vphysics/Physics_VehicleController.cpp at master - DrChat/Gmod-vphysics"
 [Vehicle Acceleration Sum]: https://chart.apis.google.com/chart?cht=tx&chl=\displaystyle%20F=F_b\sum_{i=1}^{n_a}\tau_i%20r_i "F = F_b ∑ τ_i r_i"
 [Vehicle Acceleration Fb]: https://chart.apis.google.com/chart?cht=tx&chl=\begin{eqnarray}F_b%26=%26\frac{60\mathrm{W_{hp}}\gamma%20H\eta_g(k)\eta_a}{2\pi\omega_{\mathrm{max}}}%5C%5C%26=%2622350\cdot\frac{\gamma%20H\eta_g(k)\eta_a}{2\pi\omega_{\mathrm{max}}}\end{eqnarray} "F_b = ( 60W_hp γ H η_g(k) η_a ) / ( 2π ω_max ) = 22350⋅( γ H η_g(k) η_a ) / ( 2π ω_max ) "
