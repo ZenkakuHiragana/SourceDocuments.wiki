@@ -195,7 +195,12 @@ A constant vector to calculate the angular drag 𝑺<sub>𝑎</sub> is:
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝑱 = (𝐽<sub>𝑥</sub>, 𝐽<sub>𝑦</sub>, 𝐽<sub>𝑧</sub>)
-is the inverse inertia of the prop for each axis,
+is the inverse inertia of the prop for each axis,  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 retrieved by PhysObj:GetInvInertia().  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -238,9 +243,10 @@ The unit of 𝝎<sub>abs</sub> is **radian**/second, not degrees/second.
 
 <h2 id="stress">Stress</h2>
 
-PhysObj:GetStress() returns two value: an external stress 𝜎<sub>𝑒</sub> and an internal stress 𝜎<sub>𝑖</sub>.
-Both values have units of kg.
-𝜎<sub>𝑒</sub> means the value of a **giving** force to others, 𝜎<sub>𝑖</sub> means that of a **receiving** force from others.
+PhysObj:GetStress() returns two value: an external stress 𝜎<sub>𝑒</sub>
+and an internal stress 𝜎<sub>𝑖</sub>.  Both values have units of kg.  
+𝜎<sub>𝑒</sub> means the value of a **giving** force to others,
+𝜎<sub>𝑖</sub> means that of a **receiving** force from others.
 
 <h2 id="vehicles">Vehicles</h2>
 
