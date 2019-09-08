@@ -80,11 +80,11 @@ A ratio of the projected area for each axis is stored as `dragAxisAreas` in `com
 The projected area for each axis 𝑺<sub>𝑝</sub> = (𝑠<sub>𝑝𝑥</sub>, 𝑠<sub>𝑝𝑦</sub>, 𝑠<sub>𝑝𝑧</sub>) is:  
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-𝑺<sub>𝑝</sub> = (𝛽<sub>𝑥</sub>𝑠₀<sub>𝑥</sub>, 𝛽<sub>𝑧</sub>𝑠₀<sub>𝑦</sub>, 𝛽<sub>𝑦</sub>𝑠₀<sub>𝑧</sub>)  
+𝑺<sub>𝑝</sub> = (𝛽<sub>𝑥</sub>𝑠₀<sub>𝑥</sub>, 𝛽<sub>𝑦</sub>𝑠₀<sub>𝑦</sub>, 𝛽<sub>𝑧</sub>𝑠₀<sub>𝑧</sub>)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-𝜷 = (𝛽<sub>𝑥</sub>, 𝛽<sub>𝑦</sub>, 𝛽<sub>𝑧</sub>) the value of `dragAxisAreas`.
-Note that 𝛽<sub>𝑦</sub> and 𝛽<sub>𝑧</sub> are swapped in 𝑺<sub>𝑝</sub>.  
+𝜷 = (𝛽<sub>𝑥</sub>, 𝛽<sub>𝑧</sub>, 𝛽<sub>𝑦</sub>) the value of `dragAxisAreas`.
+Note that 𝑦 element of 𝜷 is 𝛽<sub>𝑧</sub> and 𝑧 element of 𝜷 is 𝛽<sub>𝑦</sub>.  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝑺₀ = (𝑠₀<sub>𝑥</sub>, 𝑠₀<sub>𝑦</sub>, 𝑠₀<sub>𝑧</sub>) is the projected area of the AABB of the prop for each axis.  
@@ -146,33 +146,31 @@ According to [this][Angular Constant], a constant vector to calculate the angula
 𝑲<sub>𝑎</sub> = (𝑘<sub>𝑎𝑥</sub>, 𝑘<sub>𝑎𝑦</sub>, 𝑘<sub>𝑎𝑧</sub>)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝑘<sub>𝑎𝑥</sub> = 
-𝑓(𝐽<sub>𝑥</sub>, 𝐴<sub>𝑥</sub> / 2, 𝐴<sub>𝑦</sub> / 2, 𝐴<sub>𝑧</sub> / 2) + 
-𝑓(𝐽<sub>𝑥</sub>, 𝐴<sub>𝑥</sub> / 2, 𝐴<sub>𝑧</sub> / 2, 𝐴<sub>𝑦</sub> / 2)  
+𝑓(𝐽<sub>𝑥</sub>, 𝐴'<sub>𝑥</sub>, 𝐴'<sub>𝑦</sub>, 𝐴'<sub>𝑧</sub>)𝛽<sub>𝑧</sub> + 
+𝑓(𝐽<sub>𝑥</sub>, 𝐴'<sub>𝑥</sub>, 𝐴'<sub>𝑧</sub>, 𝐴'<sub>𝑦</sub>)𝛽<sub>𝑦</sub>  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝑘<sub>𝑎𝑦</sub> = 
-𝑓(𝐽<sub>𝑦</sub>, 𝐴<sub>𝑦</sub> / 2, 𝐴<sub>𝑥</sub> / 2, 𝐴<sub>𝑧</sub> / 2) + 
-𝑓(𝐽<sub>𝑦</sub>, 𝐴<sub>𝑦</sub> / 2, 𝐴<sub>𝑧</sub> / 2, 𝐴<sub>𝑥</sub> / 2)  
+𝑓(𝐽<sub>𝑦</sub>, 𝐴'<sub>𝑦</sub>, 𝐴'<sub>𝑥</sub>, 𝐴'<sub>𝑧</sub>)𝛽<sub>𝑧</sub> + 
+𝑓(𝐽<sub>𝑦</sub>, 𝐴'<sub>𝑦</sub>, 𝐴'<sub>𝑧</sub>, 𝐴'<sub>𝑥</sub>)𝛽<sub>𝑥</sub>  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝑘<sub>𝑎𝑧</sub> = 
-𝑓(𝐽<sub>𝑧</sub>, 𝐴<sub>𝑧</sub> / 2, 𝐴<sub>𝑥</sub> / 2, 𝐴<sub>𝑦</sub> / 2) + 
-𝑓(𝐽<sub>𝑧</sub>, 𝐴<sub>𝑧</sub> / 2, 𝐴<sub>𝑦</sub> / 2, 𝐴<sub>𝑥</sub> / 2)  
+𝑓(𝐽<sub>𝑧</sub>, 𝐴'<sub>𝑧</sub>, 𝐴'<sub>𝑥</sub>, 𝐴'<sub>𝑦</sub>)𝛽<sub>𝑦</sub> + 
+𝑓(𝐽<sub>𝑧</sub>, 𝐴'<sub>𝑧</sub>, 𝐴'<sub>𝑦</sub>, 𝐴'<sub>𝑥</sub>)𝛽<sub>𝑥</sub>  
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-𝑓(𝐽, 𝑥, 𝑦, 𝑧) = (𝑥³𝑦² / 3 + 𝑥𝑦⁴ / 2 + 𝑥𝑦²𝑧²) / 𝐽  
+𝑓(𝐽, 𝑥, 𝑦, 𝑧) = 𝐽(𝑥³𝑦² / 3 + 𝑥𝑦⁴ / 2 + 𝑥𝑦²𝑧²)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-𝑱 = (𝐽<sub>𝑥</sub>, 𝐽<sub>𝑦</sub>, 𝐽<sub>𝑧</sub>) is the rotation inertia of the prop for each axis,  
+𝑱 = (𝐽<sub>𝑥</sub>, 𝐽<sub>𝑦</sub>, 𝐽<sub>𝑧</sub>)
+is the inverse rotation inertia of the prop for each axis,
+retrieved by PhysObj:GetInvInertia().  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-retrieved by PhysObj:GetInertia().  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-𝑨 = (𝐴<sub>𝑥</sub>, 𝐴<sub>𝑦</sub>, 𝐴<sub>𝑧</sub>) is the dimensions of AABB of the prop,  
+𝑨' = 𝑨 / 2 = (𝐴<sub>𝑥</sub>, 𝐴<sub>𝑦</sub>, 𝐴<sub>𝑧</sub>) / 2
+is the half dimensions of AABB of the prop.  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-which is the difference between two returning values of PhysObj:GetAABB().
+𝜷 = (𝛽<sub>𝑥</sub>, 𝛽<sub>𝑧</sub>, 𝛽<sub>𝑦</sub>) the value of `dragAxisAreas`.
 
 According to [this][Angular Acceleration], Angular acceleration by drag 𝜶 is the following:
 
