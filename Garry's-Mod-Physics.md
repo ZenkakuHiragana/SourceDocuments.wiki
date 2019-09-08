@@ -44,7 +44,7 @@ These symbols are used over this article.
 | 𝒙 | PhysObj:GetPos()           | Hammer Units           ||
 | 𝒗 | PhysObj:GetVelocity()      | Hammer Units / second  ||
 | 𝜽 | PhysObj:GetAngles()        | degrees                ||
-| 𝝎 | PhysObj:GetAngleVelocity() | degrees / second       | Validation is required about units |
+| 𝝎 | PhysObj:GetAngleVelocity() | degrees / second       ||
 
 <h2 id="force">Force</h2>
 
@@ -161,8 +161,6 @@ However, the unit conversion value M<sub>pi</sub> is still needed.
 
 <h2 id="angular_drag">Angular Drag</h2>
 
-**Validation is required.**
-
 According to [this][Angular Constant], a constant vector to calculate the angular drag 𝑺<sub>𝑎</sub> is:
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -195,6 +193,7 @@ is the half dimensions of AABB of the prop.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝜷 = (𝛽<sub>𝑥</sub>, 𝛽<sub>𝑧</sub>, 𝛽<sub>𝑦</sub>) the value of `dragAxisAreas`.
 
+**Validation is required.**  
 According to [this][Angular Acceleration], Angular acceleration by drag 𝜶 is the following:
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
