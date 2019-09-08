@@ -1,17 +1,20 @@
 This document describes how physics works in Garry's Mod.  
+I'm not good at writing.  I'm not even native English user.
+So please go easy on me.
 
 ## Contents
 
 1. [Units used in Source Engine](#units)
-2. [Definitions of common variables](#definitions)
-3. [Force](#force)
-4. [Gravity](#gravity)
-5. [Drag](#drag)
-6. [Angular Drag](#angular_drag)
-7. [Stress](#stress)
-8. [Vehicles](#vehicles)
+1. [Definitions of common variables](#definitions)
+1. [Force](#force)
+1. [Torque](#torque)
+1. [Gravity](#gravity)
+1. [Drag](#drag)
+1. [Angular Drag](#angular_drag)
+1. [Stress](#stress)
+1. [Vehicles](#vehicles)
     1. [Acceleration Force](#vehicles_acceleration)
-    2. [Vehicle Parameters](#vehicles_parameters)
+    1. [Vehicle Parameters](#vehicles_parameters)
 ---
 <h2 id="units">Units used in Source Engine</h2>
 
@@ -64,6 +67,26 @@ If you want the prop have a velocity 𝒗₀ by running PhysObj:ApplyForceCenter
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝑰 = 𝑚(𝒗₀ − 𝒗)  
+
+<h2 id="torque">Torque</h2>
+PhysObj:ApplyTorqueCenter( 𝑻 ) takes an angular impulse 𝑻 as its argument.  
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝑻 = 𝑱𝝎 = 𝝉𝛥𝑡  
+
+𝑱 = diag(𝑱<sub>𝑥</sub>, 𝑱<sub>𝑦</sub>, 𝑱<sub>𝑧</sub>) is the diagonal matrix of inertia.
+You can get it by creating a VMatrix, then setting its scale to PhysObj:GetInertia().  
+If you want to accelerate the prop by an angular acceleration 𝜶
+by running PhysObj:ApplyTorqueCenter( 𝑻 ) every 𝛥𝑡 seconds, the angular impulse is  
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝑻 = 𝑱𝜶𝛥𝑡  
+
+If you want the prop have an angular velocity 𝝎₀ by running
+PhysObj:ApplyTorqueCenter( 𝑻 ) once, the angular impulse is  
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝑻 = 𝑱(𝝎₀ − 𝝎)  
 
 <h2 id="gravity">Gravity</h2>
 
