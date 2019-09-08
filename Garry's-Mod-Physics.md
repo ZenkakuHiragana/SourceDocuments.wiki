@@ -76,6 +76,11 @@ PhysObj:ApplyTorqueCenter( 𝑻 ) takes an angular impulse 𝑻 as its argument.
 
 𝑱 = diag(𝑱<sub>𝑥</sub>, 𝑱<sub>𝑦</sub>, 𝑱<sub>𝑧</sub>) is the diagonal matrix of inertia.
 You can get it by creating a VMatrix, then setting its scale to PhysObj:GetInertia().  
+Once it is executed, the angular velocity will be added by 𝛥𝝎  
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝛥𝝎 = 𝑱⁻¹𝑻
+
 If you want to accelerate the prop by an angular acceleration 𝜶
 by running PhysObj:ApplyTorqueCenter( 𝑻 ) every 𝛥𝑡 seconds, the angular impulse is  
 
