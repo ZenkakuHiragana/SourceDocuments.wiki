@@ -205,7 +205,6 @@ is the half dimensions of AABB of the prop.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝜷 = (𝛽<sub>𝑥</sub>, 𝛽<sub>𝑧</sub>, 𝛽<sub>𝑦</sub>) is the value of `dragAxisAreas`.
 
-**Validation is required.**  
 The angular acceleration by drag 𝜶 is the following:
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -228,7 +227,10 @@ The default value is 1.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝝎<sub>abs</sub> = (|𝜔<sub>𝑥</sub>|, |𝜔<sub>𝑦</sub>|, |𝜔<sub>𝑧</sub>|)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-(𝝎 = (𝜔<sub>𝑥</sub>, 𝜔<sub>𝑦</sub>, 𝜔<sub>𝑧</sub>))
+(𝝎 = (𝜔<sub>𝑥</sub>, 𝜔<sub>𝑦</sub>, 𝜔<sub>𝑧</sub>))  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+The unit of 𝝎<sub>abs</sub> is **radian**/second, not degrees/second.
 
 ### References
 - [Gmod-vphysics/Physics_Object.cpp at master - DrChat/Gmod-vphysics](https://github.com/DrChat/Gmod-vphysics/blob/master/src/Physics_Object.cpp#L1246-L1251)
