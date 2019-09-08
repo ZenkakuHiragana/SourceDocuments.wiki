@@ -74,7 +74,7 @@ PhysObj:ApplyTorqueCenter( 𝑻 ) takes an angular impulse 𝑻 as its argument.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝑻 = 𝑱𝝎 = 𝝉𝛥𝑡  
 
-𝑱 = diag(𝑱<sub>𝑥</sub>, 𝑱<sub>𝑦</sub>, 𝑱<sub>𝑧</sub>) is the diagonal matrix of inertia.
+𝑱 = diag(𝑱<sub>𝑥</sub>, 𝑱<sub>𝑦</sub>, 𝑱<sub>𝑧</sub>) is the diagonal inertia matrix.
 You can get it by creating a VMatrix, then setting its scale to PhysObj:GetInertia().  
 Once it is executed, the angular velocity will be added by 𝛥𝝎  
 
@@ -111,8 +111,10 @@ The projected area for each axis 𝑺<sub>𝑝</sub> = (𝑠<sub>𝑝𝑥</sub>,
 𝑺<sub>𝑝</sub> = (𝛽<sub>𝑥</sub>𝑠₀<sub>𝑥</sub>, 𝛽<sub>𝑦</sub>𝑠₀<sub>𝑦</sub>, 𝛽<sub>𝑧</sub>𝑠₀<sub>𝑧</sub>)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-𝜷 = (𝛽<sub>𝑥</sub>, 𝛽<sub>𝑧</sub>, 𝛽<sub>𝑦</sub>) the value of `dragAxisAreas`.
-Note that 𝑦 element of 𝜷 is 𝛽<sub>𝑧</sub> and 𝑧 element of 𝜷 is 𝛽<sub>𝑦</sub>.  
+𝜷 = (𝛽<sub>𝑥</sub>, 𝛽<sub>𝑧</sub>, 𝛽<sub>𝑦</sub>) is the value of `dragAxisAreas`.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Note that the 𝑦 component of 𝜷 is 𝛽<sub>𝑧</sub> and the 𝑧 component of 𝜷 is 𝛽<sub>𝑦</sub>.  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝑺₀ = (𝑠₀<sub>𝑥</sub>, 𝑠₀<sub>𝑦</sub>, 𝑠₀<sub>𝑧</sub>) is the projected area of the AABB of the prop for each axis.  
@@ -125,7 +127,7 @@ Using 𝑺<sub>𝑝</sub>, a constant value 𝑲 to calculate the drag is
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 M<sub>pi</sub> = 0.0254 is a unit conversion value from inches to meters.
 
-According to [this][VPhysics], the drag force 𝑭 is  
+According to [this][VPhysics], the drag 𝑭 is  
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝑭 = M<sub>pi</sub> ⋅ 0.5 ⋅ 𝜌𝐶[𝑲 ⋅ (𝑻𝒗)<sub>abs</sub>]𝑚𝒗  
@@ -151,7 +153,7 @@ The default value is 1.
 𝑻𝒗 can be easily retrieved by PhysObj:WorldToLocal(PhysObj:GetVelocity()).  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-(𝑻𝒗)<sub>abs</sub> means each element is positive.  
+(𝑻𝒗)<sub>abs</sub> means each component is positive.  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -162,7 +164,7 @@ The default value is 1.
 According to [this][Dimensions], 1 **foot** is 16 Hammer Units so there’s no place for inches or meters.  
 However, the unit conversion value M<sub>pi</sub> is still needed.
 
-- A strange fact: The unit of *Linear Drag* appears in PhysObj:OutputDebugInfo() is **meters**.
+- A strange fact: The unit of *Linear Drag* appears in PhysObj:OutputDebugInfo() is **meters**, not Hammer Units.
 
 <h2 id="angular_drag">Angular Drag</h2>
 
@@ -188,7 +190,7 @@ According to [this][Angular Constant], a constant vector to calculate the angula
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝑱 = (𝐽<sub>𝑥</sub>, 𝐽<sub>𝑦</sub>, 𝐽<sub>𝑧</sub>)
-is the inverse rotation inertia of the prop for each axis,
+is the inverse inertia of the prop for each axis,
 retrieved by PhysObj:GetInvInertia().  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -196,7 +198,7 @@ retrieved by PhysObj:GetInvInertia().
 is the half dimensions of AABB of the prop.  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-𝜷 = (𝛽<sub>𝑥</sub>, 𝛽<sub>𝑧</sub>, 𝛽<sub>𝑦</sub>) the value of `dragAxisAreas`.
+𝜷 = (𝛽<sub>𝑥</sub>, 𝛽<sub>𝑧</sub>, 𝛽<sub>𝑦</sub>) is the value of `dragAxisAreas`.
 
 **Validation is required.**  
 According to [this][Angular Acceleration], Angular acceleration by drag 𝜶 is the following:
@@ -216,7 +218,7 @@ According to [this][Angular Acceleration], Angular acceleration by drag 𝜶 is 
 The default value is 1.  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-𝝎<sub>abs</sub> means each element of 𝝎 is positive.  
+𝝎<sub>abs</sub> means each component of 𝝎 is positive.  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝝎<sub>abs</sub> = (|𝜔<sub>𝑥</sub>|, |𝜔<sub>𝑦</sub>|, |𝜔<sub>𝑧</sub>|)
@@ -227,7 +229,7 @@ The default value is 1.
 
 PhysObj:GetStress() returns two value: an external stress 𝜎<sub>𝑒</sub> and an internal stress 𝜎<sub>𝑖</sub>.
 Both values have units of kg.
-𝜎<sub>𝑒</sub> means a **giving** force to others, 𝜎<sub>𝑖</sub> means a **receiving** force from others.
+𝜎<sub>𝑒</sub> means the value of a **giving** force to others, 𝜎<sub>𝑖</sub> means that of a **receiving** force from others.
 
 <h2 id="vehicles">Vehicles</h2>
 
