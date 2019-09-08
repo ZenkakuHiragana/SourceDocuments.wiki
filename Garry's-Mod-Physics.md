@@ -204,7 +204,7 @@ is the half dimensions of AABB of the prop.
 According to [this][Angular Acceleration], Angular acceleration by drag 𝜶 is the following:
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-𝜶 = −𝝎[𝜌𝐶<sub>𝑎</sub>(𝝎<sub>abs</sub> ⋅ 𝑲<sub>𝑎</sub>)]𝛥𝑡  
+𝜶 = −𝝎[𝜌𝐶<sub>𝑎</sub>(𝝎<sub>abs</sub> ⋅ 𝑲<sub>𝑎</sub>)]  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝐶<sub>𝑎</sub> is the angular drag coefficient, can be set by PhysObj:SetAngleDragCoefficient().  
