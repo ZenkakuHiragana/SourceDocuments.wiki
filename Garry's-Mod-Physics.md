@@ -173,7 +173,7 @@ However, the unit conversion value M<sub>pi</sub> is still needed.
 
 <h2 id="angular_drag">Angular Drag</h2>
 
-A constant vector to calculate the angular drag 𝑺<sub>𝑎</sub> is:
+A constant vector to calculate the angular drag 𝑲<sub>𝑎</sub> is:
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝑲<sub>𝑎</sub> = (𝑘<sub>𝑎𝑥</sub>, 𝑘<sub>𝑎𝑦</sub>, 𝑘<sub>𝑎𝑧</sub>)  
@@ -213,7 +213,7 @@ is the half dimensions of AABB of the prop.
 The angular acceleration by drag 𝜶 is the following:
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-𝜶 = −𝝎[𝜌𝐶<sub>𝑎</sub>(𝝎<sub>abs</sub> ⋅ 𝑲<sub>𝑎</sub>)]  
+𝜶 = −𝜌𝐶<sub>𝑎</sub>(𝝎<sub>abs</sub> ⋅ 𝑲<sub>𝑎</sub>)𝝎  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝐶<sub>𝑎</sub> is the angular drag coefficient, can be set by PhysObj:SetAngleDragCoefficient().  
