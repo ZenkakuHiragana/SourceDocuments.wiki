@@ -14,6 +14,7 @@ So please go easy on me.
 1. [Stress](#stress)
 1. [Vehicles](#vehicles)
     1. [Acceleration Force](#vehicles_acceleration)
+    1. [Steering](#vehicles_steering)
     1. [Vehicle Parameters](#vehicles_parameters)
 ---
 <h2 id="units">Units used in Source Engine</h2>
@@ -235,7 +236,7 @@ The default value is 1.
 (𝝎 = (𝜔<sub>𝑥</sub>, 𝜔<sub>𝑦</sub>, 𝜔<sub>𝑧</sub>))  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-The unit of 𝝎<sub>abs</sub> is **radian**/second, not degrees/second.
+The unit of 𝝎<sub>abs</sub> is **radians**/second, not degrees/second.
 
 ### References
 - [Gmod-vphysics/Physics_Object.cpp at master - DrChat/Gmod-vphysics](https://github.com/DrChat/Gmod-vphysics/blob/master/src/Physics_Object.cpp#L1246-L1251)
@@ -249,6 +250,7 @@ and an internal stress 𝜎<sub>𝑖</sub>.  Both values have units of kg.
 𝜎<sub>𝑖</sub> means that of a **receiving** force from others.
 
 <h2 id="vehicles">Vehicles</h2>
+In this section, `params` means Vehicle:GetVehicleParameters().  
 
 <h3 id="vehicles_acceleration">Acceleration Force</h3>
 
@@ -288,13 +290,30 @@ If a desired acceleration 𝑎<sub>ref</sub> (or a desired acceleration force �
 where 𝐹<sub>max</sub> is 𝐹(𝛾 = 1).  
 Note that the direction of 𝐹 is always the forward vector of the vehicle (Vehicle:GetAngles():Forward()).
 
+<h3 id="vehicles_steering">Vehicle Steering</h3>
+
+Steering amount 𝑠 ranges from -1 to 1.  
+Steering angle 𝑆<sub>ang</sub>[degrees] is  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝑆<sub>ang</sub> = 𝑆<sub>max</sub>𝑠<sup>𝜁</sup>  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝑆<sub>max</sub> : Maximum steering angle  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝑆<sub>max</sub> = `params.steering.degreesSlow` (|𝒗| ≤ `params.steering.speedSlow`)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝑆<sub>max</sub> = `params.steering.degreesFast` (|𝒗| > `params.steering.speedSlow`)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+𝜁 : Steering exponent, retrieved by `params.steering.steeringExponent`.
+
 <h3 id="vehicles_parameters">Vehicle Parameters</h3>
 
-In this section, `params` means Vehicle:GetVehicleParameters().  
-There's some facts I've found:  
+Miscellaneous facts.  
 - `params.body.addGravity` = 𝑘<sub>𝑔</sub> is a multiplier to the gravitational force 𝑚𝒈.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 *Actual gravitational force* = 𝑘<sub>𝑔</sub>𝑚𝒈  
+- `params.steering.speedFast` and `params.steering.speedSlow` have the units of (Hammer Units / 17.6).  
+They assume that 1 Hammer Unit is 1 inch, actually 1/16 feet though.
 
 
 [PHYCollision]: https://developer.valvesoftware.com/wiki/PHY#Collision_data_sections "PHY - Valve Developer Community"
