@@ -104,7 +104,7 @@ The gravitational acceleration is 𝒈 = physenv.GetGravity() and its unit is Ha
 If PhysObj:IsDragEnabled() returns true, the drag is applied to the prop.
 
 According to [Valve Developer Wiki][PHYCollision], 
-A ratio of the projected area for each axis is stored as `dragAxisAreas` in `compactsurfaceheader_t` structure, in the prop's phy file.
+a ratio of the projected area for each axis is stored as `dragAxisAreas` in `compactsurfaceheader_t` structure, in the prop's phy file.
 
 The projected area for each axis 𝑺<sub>𝑝</sub> = (𝑠<sub>𝑝𝑥</sub>, 𝑠<sub>𝑝𝑦</sub>, 𝑠<sub>𝑝𝑧</sub>) is:  
 
