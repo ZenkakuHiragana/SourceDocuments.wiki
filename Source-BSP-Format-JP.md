@@ -1400,8 +1400,8 @@ Leaf配列は要素が56バイトの長さを持つ配列です。
 struct dleaf_t
 {
 	int			contents;		// ブラシをすべてビットORしたもの（不必要？）
-	short			cluster;		// リーフ内のクラスタの数
-	short			area:9;			// リーフ内のエリアの数
+	short			cluster;		// このリーフが存在するクラスタの番号
+	short			area:9;			// このリーフが存在するエリアの番号
 	short			flags:7;		// フラグ
 	short			mins[3];		// 視錐台カリング用
 	short			maxs[3];
