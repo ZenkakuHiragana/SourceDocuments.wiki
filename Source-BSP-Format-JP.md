@@ -1418,7 +1418,7 @@ struct dleaf_t
 	*/
 };
 ```
-リーフの構造は子と平面への参照を持たないことを除いてノードのそれと似ています。追加の要素として`contents`フラグ（前述のBrush Lumpを参照）と`cluster`（クラスタの数、下記参照）があります。`contents`フラグはリーフ内のブラシの中身を示すフラグです。`area`と`flags`は16ビットの空間を共有していて、下位9ビットが`area`、上位7ビットが`flags`です。`area`はエリアナンバーを、`flags`はリーフに関するフラグを示します。`firstleafface`と`numleaffaces`はLeafFace配列へのインデックスで、リーフ内に面がある時にどの面があるかを表します。`firstleafbrush`と`numleafbrushes`も同様にLeafBrush配列を通してリーフ内にあるブラシへのインデックスを表します。
+リーフの構造は子と平面への参照を持たないことを除いてノードのそれと似ています。追加の要素として`contents`フラグ（前述のBrush Lumpを参照）と`cluster`番号（下記参照）があります。`contents`フラグはリーフ内のブラシの中身を示すフラグです。`area`と`flags`は16ビットの空間を共有していて、下位9ビットが`area`、上位7ビットが`flags`です。`area`はエリアナンバーを、`flags`はリーフに関するフラグを示します。`firstleafface`と`numleaffaces`はLeafFace配列へのインデックスで、リーフ内に面がある時にどの面があるかを表します。`firstleafbrush`と`numleafbrushes`も同様にLeafBrush配列を通してリーフ内にあるブラシへのインデックスを表します。
 
 `ambientLighitng`という要素は24バイトの`CompressedLightCube`構造体で、リーフ内にあるオブジェクトのライティングに関するものです。バージョン17のBSPファイルはdleaf_t構造体がアンビエントライティングのデータを省くように変更されていて、リーフごとのサイズが32バイトになっています。同じ構造体はバージョン20のBSPファイルでも用いられていて、LDRとHDRのためのアンビエントライティングの情報はおそらく新しいLumpであるLump 55とLump 56に格納されています。
 
