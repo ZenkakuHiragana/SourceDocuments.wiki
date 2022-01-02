@@ -1414,7 +1414,7 @@ struct dleaf_t
 	//!!! バージョン19以前のマップは以下のコメントブロックを外す
 	/*
 	CompressedLightCube	ambientLighting;	// エンティティ用 計算済みのライティング情報
-	short			padding;		// 4バイトのパッド
+	short			padding;		// 4バイト境界のためのパディング
 	*/
 };
 ```
