@@ -40,25 +40,32 @@ I put it in a shared hook such as `GM:Move`, and observed the following:
 ```Lua
 -- lua/autorun/test.lua
 hook.Add("Move", "Prediction x EmitSound", function(ply, mv)
-    if not mv:KeyPressed(IN_ATTACK2) then return end -- Right click to action
-    local MODE = 1 -- Switch this to change behavior
+    -- Right click to action
+    if not mv:KeyPressed(IN_ATTACK2) then return end
+    -- Switch this to change behavior
+    local MODE = 1
     if MODE == 1 then
         if IsFirstTimePredicted() then
             if SERVER then SuppressHostEvents(ply) end
-            ply:EmitSound "Weapon_AR2.NPC_Single" -- You will hear this twice in multiplayer
+            -- You will hear this twice in multiplayer
+            ply:EmitSound "Weapon_AR2.NPC_Single"
             if SERVER then SuppressHostEvents(NULL) end
         end
     elseif MODE == 2 then
         local w = ply:GetActiveWeapon()
-        if IsValid(w) then -- Actually GetActiveWeapon() may return NULL if you don't have any weapons.
-            w:EmitSound "Weapon_AR2.NPC_Single" -- This will work fine
+        -- Actually GetActiveWeapon() may return NULL if you don't have any weapons.
+        if IsValid(w) then
+            -- This will work fine.
+            w:EmitSound "Weapon_AR2.NPC_Single"
         end
     elseif MODE == 3 then
         if IsFirstTimePredicted() then
-            sound.Play("Weapon_AR2.NPC_Single", vector_origin) -- You will also hear this twice
+            -- You will also hear this twice.
+            sound.Play("Weapon_AR2.NPC_Single", vector_origin) 
         end
     elseif MODE == 4 then
-        game.GetWorld():EmitSound "Weapon_AR2.NPC_Single" -- You will hear this multiple times, depending on the latency.
+        -- You will hear this multiple times, depending on the latency.
+        game.GetWorld():EmitSound "Weapon_AR2.NPC_Single"
     end
 end)
 ```
@@ -109,8 +116,9 @@ end)
       -- ...
   }
   function EFFECT:Init(e)
+      -- This returns an integer from 0 to 255
+      local i = e:GetFlags()
       local ent = e:GetEntity()
-      local i = e:GetFlags() -- This returns an integer from 0 to 255
       local soundname = SOUNDNAMES[i]
       if IsValid(ent) and soundname then
           ent:EmitSound(soundname)
