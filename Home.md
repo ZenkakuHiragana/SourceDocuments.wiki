@@ -3,3 +3,5 @@ Here are descriptions of my documents.
     This is a Japanese translation of Source BSP File Format in Valve Developer Community.
 - [Garry's Mod Physics](Garry's-Mod-Physics)  
     An investigation how physics work in Garry's Mod.
+- [Garry's Mod Prediction](Garry's-Mod-Prediction)  
+    Some quick notes for the prediction techniques.
