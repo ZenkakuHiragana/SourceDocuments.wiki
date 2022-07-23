@@ -127,7 +127,7 @@ struct dheader_t
 	<tr>
 		<td>17～18</td>
 		<td>
-			<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+			<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 			     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 			<a href="https://developer.valvesoftware.com/wiki/Half-Life_2" 
 			   title="Half-Life 2 - Valve Developer Community">
@@ -139,6 +139,8 @@ struct dheader_t
 	<tr>
 		<td>19</td>
 		<td>
+			<img src="https://developer.valvesoftware.com/w/images/a/a9/Sin-16px.png" 
+			     alt="Sin Episodes Icon" title="Sin Episodes Icon">
 			<a href="https://developer.valvesoftware.com/wiki/Sin_Episodes" 
 			   title="Sin Episodes - Valve Developer Community">
 				Sin Episodes
@@ -147,9 +149,21 @@ struct dheader_t
 		<td></td>
 	</tr>
 	<tr>
+		<td>19</td>
+		<td>
+			<img src="https://developer.valvesoftware.com/w/images/thumb/d/d8/Xboxicon.png/16px-Xboxicon.png" 
+			     alt="Xbox Icon" title="Xbox Icon">
+			<a href="https://developer.valvesoftware.com/wiki/Half-Life_2_(Xbox)" 
+			   title="Half-Life 2 (Xbox) - Valve Developer Community">
+				Half-Life 2 (Xbox)
+			</a>
+		</td>
+		<td>カスタムライトマップフォーマット</td>
+	</tr>
+	<tr>
 		<td rowspan="4">19～20</td>
 		<td>
-			<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+			<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 			     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 			<a href="https://developer.valvesoftware.com/wiki/Half-Life_2" 
 			   title="Half-Life 2: Valve Developer Community">
@@ -160,8 +174,8 @@ struct dheader_t
 	</tr>
 	<tr>
 		<td>
-			<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
-			     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
+			<img src="https://developer.valvesoftware.com/w/images/4/4e/Hl2dm-16px.png" 
+			     alt="Half-Life 2 DM Icon" title="Half-Life 2 DM Icon">
 			<a href="https://developer.valvesoftware.com/wiki/Half-Life_2:_Deathmatch" 
 			   title="Half-Life 2: Deathmatch - Valve Developer Community">
 				Half-Life 2: Deathmatch
@@ -170,7 +184,7 @@ struct dheader_t
 	</tr>
 	<tr>
 		<td>
-			<img src="https://developer.valvesoftware.com/w/images/c/c7/Css.png" 
+			<img src="https://developer.valvesoftware.com/w/images/8/8d/Css-16px.png" 
 			     alt="Counter-Strike: Source Icon" title="Counter-Strike: Source Icon">
 			<a href="https://developer.valvesoftware.com/wiki/Counter-Strike:_Source" 
 			   title="Counter-Strike: Source - Valve Developer Community">
@@ -180,7 +194,7 @@ struct dheader_t
 	</tr>
 	<tr>
 		<td>
-			<img src="https://developer.valvesoftware.com/w/images/c/ce/Icon_dods.png" 
+			<img src="https://developer.valvesoftware.com/w/images/5/50/Dods-16px.png" 
 			     alt="Day of Defeat: Source Icon" title="Day of Defeat: Source Icon">
 			<a href="https://developer.valvesoftware.com/wiki/Day_of_Defeat:_Source" 
 			   title="Day of Defeat: Source - Valve Developer Community">
@@ -191,8 +205,8 @@ struct dheader_t
 	<tr>
 		<td rowspan="13">20</td>
 		<td>
-			<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
-			     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
+			<img src="https://developer.valvesoftware.com/w/images/b/bd/Hl2ep1-16px.png" 
+			     alt="Half-Life 2 EP1 Icon" title="Half-Life 2 EP1 Icon">
 			<a href="https://developer.valvesoftware.com/wiki/Half-Life_2:_Episode_One" 
 			   title="Half-Life 2: Episode One - Valve Developer Community">
 				Half-Life 2: Episode One
@@ -202,8 +216,8 @@ struct dheader_t
 	</tr>
 	<tr>
 		<td>
-			<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
-			     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
+			<img src="https://developer.valvesoftware.com/w/images/2/21/Hl2ep2-16px.png" 
+			     alt="Half-Life 2 EP2 Icon" title="Half-Life 2 EP2 Icon">
 			<a href="https://developer.valvesoftware.com/wiki/Half-Life_2:_Episode_Two" 
 			   title="Half-Life 2: Episode Two - Valve Developer Community">
 				Half-Life 2: Episode Two
@@ -213,8 +227,8 @@ struct dheader_t
 	</tr>
 	<tr>
 		<td>
-			<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
-			     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
+			<img src="https://developer.valvesoftware.com/w/images/0/06/Hl2lc-16px.png" 
+			     alt="Half-Life 2 LC Icon" title="Half-Life 2 LC Icon">
 			<a href="https://developer.valvesoftware.com/wiki/Half-Life_2:_Lost_Coast" 
 			   title="Half-Life 2: Lost Coast - Valve Developer Community">
 				Half-Life 2: Lost Coast
@@ -260,7 +274,7 @@ struct dheader_t
 	</tr>
 	<tr>
 		<td>
-			<img src="https://developer.valvesoftware.com/w/images/c/c0/L4D-16px.png"
+			<img src="https://developer.valvesoftware.com/w/images/f/f7/L4d-16px.png"
 			     alt="Left 4 Dead Icon" title="Left 4 Dead Icon">
 			<a href="https://developer.valvesoftware.com/wiki/Left_4_Dead"
 			   title="Left 4 Dead - Valve Developer Community">
@@ -271,6 +285,8 @@ struct dheader_t
 	</tr>
 	<tr>
 		<td>
+			<img src="https://developer.valvesoftware.com/w/images/4/43/Zc-16px.png"
+			     alt="Zeno Clash Icon" title="Zeno Clash Icon">
 			<a href="https://developer.valvesoftware.com/wiki/Zeno_Clash"
 			   title="Zeno Clash - Valve Developer Community">
 				Zeno Clash
@@ -280,7 +296,7 @@ struct dheader_t
 	</tr>
 	<tr>
 		<td>
-			<img src="https://developer.valvesoftware.com/w/images/c/c5/DMMaM.png"
+			<img src="https://developer.valvesoftware.com/w/images/f/f6/Dmmm-16px.png"
 			     alt="Dark Messiah Icon" title="Dark Messiah Icon">
 			<a href="https://developer.valvesoftware.com/wiki/Dark_Messiah"
 			   title="Dark Messiah - Valve Developer Community">
@@ -291,8 +307,8 @@ struct dheader_t
 	</tr>
 	<tr>
 		<td>
-			<a href="http://en.wikipedia.org/wiki/Vindictus"
-			   title="Vindictus - Wikipedia（英語）">
+			<a href="https://developer.valvesoftware.com/wiki/Vindictus"
+			   title="Vindictus - Valve Developer Community">
 				Vindictus
 			</a>
 		</td>
@@ -300,7 +316,7 @@ struct dheader_t
 	</tr>
 	<tr>
 		<td>
-			<img src="https://developer.valvesoftware.com/w/images/3/33/Icon_theShip.png"
+			<img src="https://developer.valvesoftware.com/w/images/0/08/Ship-16px.png"
 			     alt="The Ship Icon" title="The Ship Icon">
 			<a href="https://developer.valvesoftware.com/wiki/The_Ship"
 			   title="The Ship - Valve Developer Community">
@@ -320,6 +336,8 @@ struct dheader_t
 	</tr>
 	<tr>
 		<td>
+			<img src="https://developer.valvesoftware.com/w/images/2/29/Bms-16px.png"
+			     alt="Black Mesa Icon" title="Black Mesa Icon">
 			<a href="https://developer.valvesoftware.com/wiki/Black_Mesa_(Source)"
 			   title="Black Mesa (Source) - Valve Developer Community">
 				Black Mesa: Source
@@ -328,9 +346,9 @@ struct dheader_t
 		<td>StaticPropLump_tに変更あり（version = 11）</td>
 	</tr>
 	<tr>
-		<td rowspan="7">21</td>
+		<td rowspan="8">21</td>
 		<td>
-			<img src="https://developer.valvesoftware.com/w/images/9/93/L4D2-16px.png"
+			<img src="https://developer.valvesoftware.com/w/images/8/8d/L4d2-16px.png"
 			     alt="Left 4 Dead 2 Icon" title="Left 4 Dead 2 Icon">
 			<a href="https://developer.valvesoftware.com/wiki/Left_4_Dead_2"
 			   title="Left 4 Dead 2 - Valve Developer Community">
@@ -341,7 +359,7 @@ struct dheader_t
 	</tr>
 	<tr>
 		<td>
-			<img src="https://developer.valvesoftware.com/w/images/c/c9/AS-16px.png"
+			<img src="https://developer.valvesoftware.com/w/images/9/9e/As-16px.png"
 			     alt="Alien Swarm Icon" title="Alien Swarm Icon">
 			<a href="https://developer.valvesoftware.com/wiki/Alien_Swarm"
 			   title="Alien Swarm - Valve Developer Community">
@@ -352,7 +370,18 @@ struct dheader_t
 	</tr>
 	<tr>
 		<td>
-			<img src="https://developer.valvesoftware.com/w/images/3/35/Csgo.png"
+			<img src="https://developer.valvesoftware.com/w/images/7/77/Portal2-16px.png"
+			     alt="Portal 2 Icon" title="Portal 2 Icon">
+			<a href="https://developer.valvesoftware.com/wiki/Portal_2"
+			   title="Portal 2 - Valve Developer Community">
+				Portal 2
+			</a>
+		</td>
+		<td>StaticPropLump_t（version = 9）, `dbrushside_t`, などの構造体に変更あり</td>
+	</tr>
+	<tr>
+		<td>
+			<img src="https://developer.valvesoftware.com/w/images/0/06/Csgo-16px.png"
 			     alt="Counter-Strike: Global Offensive Icon" title="Counter-Strike: Global Offensive Icon">
 			<a href="https://developer.valvesoftware.com/wiki/Counter-Strike:_Global_Offensive"
 			   title="Counter-Strike: Global Offensive - Valve Developer Community">
@@ -363,7 +392,7 @@ struct dheader_t
 	</tr>
 	<tr>
 		<td>
-			<img src="https://developer.valvesoftware.com/w/images/2/2d/Dear_Esther.png"
+			<img src="https://developer.valvesoftware.com/w/images/a/ab/Desther-16px.png"
 			     alt="Dear Esther Icon" title="Dear Esther Icon">
 			<a href="https://developer.valvesoftware.com/wiki/Dear_Esther"
 			   title="Dear Esther - Valve Developer Community">
@@ -374,6 +403,8 @@ struct dheader_t
 	</tr>
 	<tr>
 		<td>
+			<img src="https://developer.valvesoftware.com/w/images/4/41/Insurgency-16px.png"
+			     alt="Insurgency Icon" title="Insurgency Icon">
 			<a href="https://developer.valvesoftware.com/wiki/Insurgency"
 			   title="Insurgency - Valve Developer Community">
 				Insurgency
@@ -383,6 +414,8 @@ struct dheader_t
 	</tr>
 	<tr>
 		<td>
+			<img src="https://developer.valvesoftware.com/w/images/e/ea/Tsp-16px.png"
+			     alt="The Stanley Parable Icon" title="The Stanley Parable Icon">
 			<a href="https://developer.valvesoftware.com/wiki/The_Stanley_Parable"
 			   title="The Stanley Parable - Valve Developer Community">
 				The Stanley Parable
@@ -391,6 +424,18 @@ struct dheader_t
 		<td></td>
 	</tr>
 	<tr>
+		<td>
+			<img src="https://developer.valvesoftware.com/w/images/0/0d/Tbg-16px.png"
+			     alt="The Beginner's Guide Icon" title="The Beginner's Guide Icon">
+			<a href="https://developer.valvesoftware.com/wiki/The_Beginner%27s_Guide"
+			   title="The Beginner's Guide - Valve Developer Community">
+				The Beginner's Guide
+			</a>
+		</td>
+		<td></td>
+	</tr>
+	<tr>
+		<td>?</td>
 		<td>Tactical Intervention</td>
 		<td>256ビット XOR暗号化</td>
 	</tr>
@@ -412,12 +457,26 @@ struct dheader_t
 	</tr>
 	<tr>
 		<td>27</td>
-		<td>Contagion</td>
+		<td>
+            <img src="https://developer.valvesoftware.com/w/images/e/e2/Con-16px.png"
+                alt="Contagion Icon" title="Contagion Icon">
+			<a href="https://developer.valvesoftware.com/wiki/Contagion"
+			   title="Contagion - Valve Developer Community">
+                Contagion
+            </a>
+        </td>
 		<td></td>
 	</tr>
 	<tr>
 		<td>29</td>
-		<td>Titanfall</td>
+		<td>
+            <img src="https://developer.valvesoftware.com/w/images/2/2d/Tf-16px.png"
+                alt="Titanfall Icon" title="Titanfall Icon">
+			<a href="https://developer.valvesoftware.com/wiki/Titanfall"
+			   title="Titanfall - Valve Developer Community">
+                Titanfall
+            </a>
+        </td>
 		<td>大幅に変更されている</td>
 	</tr>
 </table>
@@ -458,7 +517,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<th align="center">目的</th>
 	</tr>
 	<tr><td>0</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -467,7 +526,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>マップ上のエンティティ</td>
 	</tr>
 	<tr><td>1</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -476,7 +535,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>平面の配列</td>
 	</tr>
 	<tr><td>2</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -485,7 +544,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>テクスチャ名へのインデックス</td>
 	</tr>
 	<tr><td>3</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -494,7 +553,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>頂点の配列</td>
 	</tr>
 	<tr><td>4</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -503,7 +562,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>圧縮された可視性に関するビット配列</td>
 	</tr>
 	<tr><td>5</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -512,7 +571,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>BSP木のノード</td>
 	</tr>
 	<tr><td>6</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -521,7 +580,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>面のテクスチャ配列</td>
 	</tr>
 	<tr><td>7</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -530,7 +589,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>面の配列</td>
 	</tr>
 	<tr><td>8</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -539,7 +598,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>ライトマップのサンプル</td>
 	</tr>
 	<tr><td>9</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -548,7 +607,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>オクルージョンポリゴンと頂点</td>
 	</tr>
 	<tr><td>10</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -569,7 +628,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		</td>
 	</tr>
 	<tr><td>12</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Orange Box - Valve Developer Community">Source 2004</a>
@@ -578,7 +637,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>辺の配列</td>
 	</tr>
 	<tr><td>13</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -587,7 +646,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>辺へのインデックス</td>
 	</tr>
 	<tr><td>14</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -596,7 +655,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>ブラシモデル</td>
 	</tr>
 	<tr><td>15</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -605,7 +664,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>エンティティLumpから変換された内部の<br>ワールドライト(?)</td>
 	</tr>
 	<tr><td>16</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -614,7 +673,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>各leafの面へのインデックス</td>
 	</tr>
 	<tr><td>17</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -623,7 +682,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>各leafのブラシへのインデックス</td>
 	</tr>
 	<tr><td>18</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -632,7 +691,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>ブラシの配列</td>
 	</tr>
 	<tr><td>19</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -641,7 +700,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>ブラシ側面の配列</td>
 	</tr>
 	<tr><td>20</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -650,7 +709,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>エリアの配列</td>
 	</tr>
 	<tr><td>21</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -659,7 +718,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>エリア間のポータル</td>
 	</tr>
 	<tr><td rowspan="3">22</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -680,7 +739,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>未使用</td>
 	</tr>
 	<tr><td>
-		<img src="https://developer.valvesoftware.com/w/images/9/93/L4D2-16px.png" 
+		<img src="https://developer.valvesoftware.com/w/images/8/8d/L4d2-16px.png" 
 		     alt="Left 4 Dead 2 Icon" title="Left 4 Dead 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Left_4_Dead_(engine_branch)" 
 		   title="Left 4 Dead (engine branch) - Valve Developer Community">Source 2009</a>
@@ -689,7 +748,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>静的プロップの凸包リスト</td>
 	</tr>
 	<tr><td rowspan="3">23</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -707,7 +766,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>未使用</td>
 	</tr>
 	<tr><td>
-		<img src="https://developer.valvesoftware.com/w/images/9/93/L4D2-16px.png" 
+		<img src="https://developer.valvesoftware.com/w/images/8/8d/L4d2-16px.png" 
 		     alt="Left 4 Dead 2 Icon" title="Left 4 Dead 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Left_4_Dead_(engine_branch)" 
 		   title="Left 4 Dead (engine branch) - Valve Developer Community">Source 2009</a>
@@ -716,7 +775,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>静的プロップの凸包</td>
 	</tr>
 	<tr><td rowspan="3">24</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -734,7 +793,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>未使用</td>
 	</tr>
 	<tr><td>
-		<img src="https://developer.valvesoftware.com/w/images/9/93/L4D2-16px.png" 
+		<img src="https://developer.valvesoftware.com/w/images/8/8d/L4d2-16px.png" 
 		     alt="Left 4 Dead 2 Icon" title="Left 4 Dead 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Left_4_Dead_(engine_branch)" 
 		   title="Left 4 Dead (engine branch) - Valve Developer Community">Source 2009</a>
@@ -743,7 +802,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>静的プロップの凸包の頂点</td>
 	</tr>
 	<tr><td rowspan="3">25</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -764,7 +823,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>未使用</td>
 	</tr>
 	<tr><td>
-		<img src="https://developer.valvesoftware.com/w/images/9/93/L4D2-16px.png" 
+		<img src="https://developer.valvesoftware.com/w/images/8/8d/L4d2-16px.png" 
 		     alt="Left 4 Dead 2 Icon" title="Left 4 Dead 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Left_4_Dead_(engine_branch)" 
 		   title="Left 4 Dead (engine branch) - Valve Developer Community">Source 2009</a>
@@ -773,7 +832,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>静的プロップの凸包三角形<br>へのインデックスとカウント(?)</td>
 	</tr>
 	<tr><td>26</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -782,7 +841,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>Displacementの面配列</td>
 	</tr>
 	<tr><td>27</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -800,7 +859,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>Displacementの物理衝突判定データ</td>
 	</tr>
 	<tr><td>29</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -809,7 +868,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>物理衝突判定データ</td>
 	</tr>
 	<tr><td>30</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -818,7 +877,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>面の平面の法線(?)</td>
 	</tr>
 	<tr><td>31</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -827,7 +886,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>面の平面の法線(?)へのインデックス</td>
 	</tr>
 	<tr><td>32</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -836,7 +895,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>Displacementのライトマップのアルファ(?)<br>（Source 2006からは未使用もしくは空）</td>
 	</tr>
 	<tr><td>33</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -845,7 +904,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>Displacementの表面メッシュの頂点</td>
 	</tr>
 	<tr><td>34</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -854,7 +913,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>Displacementのライトマップサンプル位置</td>
 	</tr>
 	<tr><td>35</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -863,7 +922,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>ゲーム固有のデータLump</td>
 	</tr>
 	<tr><td>36</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -872,7 +931,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>水中のリーフのためのデータ</td>
 	</tr>
 	<tr><td>37</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -881,7 +940,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>水ポリゴンデータ</td>
 	</tr>
 	<tr><td>38</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -890,7 +949,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>水ポリゴン頂点</td>
 	</tr>
 	<tr><td>39</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -899,7 +958,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>水ポリゴン頂点へのインデックスの配列</td>
 	</tr>
 	<tr><td>40</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -908,7 +967,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>埋め込まれた非圧縮のZip形式のファイル</td>
 	</tr>
 	<tr><td>41</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -917,7 +976,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>クリップされたポータルポリゴンの頂点</td>
 	</tr>
 	<tr><td>42</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -926,7 +985,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>env_cubemapの位置の配列</td>
 	</tr>
 	<tr><td>43</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -935,7 +994,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>テクスチャ名のデータ</td>
 	</tr>
 	<tr><td>44</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -944,7 +1003,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>LUMP_TEXDATA_STRING_DATA<br>へのインデックス配列</td>
 	</tr>
 	<tr><td>45</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -953,7 +1012,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>info_overlayのデータ配列</td>
 	</tr>
 	<tr><td>46</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -962,7 +1021,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>リーフから水までの距離</td>
 	</tr>
 	<tr><td>47</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -971,7 +1030,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>面のマクロテクスチャ情報</td>
 	</tr>
 	<tr><td>48</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -980,7 +1039,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>Displacementの表面の三角形</td>
 	</tr>
 	<tr><td rowspan="2">49</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source" 
 		   title="Source - Valve Developer Community">Source 2004</a>
@@ -989,7 +1048,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>圧縮されたWin32固有のHavok地形面衝突<br>判定データ(?) 廃止されたため使われない</td>
 	</tr>
 	<tr><td>
-		<img src="https://developer.valvesoftware.com/w/images/9/93/L4D2-16px.png" 
+		<img src="https://developer.valvesoftware.com/w/images/8/8d/L4d2-16px.png" 
 		     alt="Left 4 Dead 2 Icon" title="Left 4 Dead 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Left_4_Dead_(engine_branch)" 
 		   title="Left 4 Dead (engine branch) - Valve Developer Community">Source 2009</a>
@@ -998,7 +1057,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>静的プロップの三角形と文字列のデータ(?)</td>
 	</tr>
 	<tr><td>50</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source_2006" 
 		   title="Episode One (engine branch) - Valve Developer Community">Source 2006</a>
@@ -1010,7 +1069,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		</td>
 	</tr>
 	<tr><td rowspan="2">51</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source_2006" 
 		   title="Episode One (engine branch) - Valve Developer Community">Source 2006</a>
@@ -1028,7 +1087,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>LUMP_LEAF_AMBIENT_LIGHTING_HDRへの<br>インデックス</td>
 	</tr>
 	<tr><td rowspan="2">52</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source_2006" 
 		   title="Episode One (engine branch) - Valve Developer Community">Source 2006</a>
@@ -1046,7 +1105,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>LUMP_LEAF_AMBIENT_LIGHTINGへの<br>インデックス</td>
 	</tr>
 	<tr><td>53</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source_2006" 
 		   title="Episode One (engine branch) - Valve Developer Community">Source 2006</a>
@@ -1055,7 +1114,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>HDRライトマップサンプル</td>
 	</tr>
 	<tr><td>54</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source_2006" 
 		   title="Episode One (engine branch) - Valve Developer Community">Source 2006</a>
@@ -1064,7 +1123,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>エンティティLumpから変換された内部の<br>HDRワールドライト</td>
 	</tr>
 	<tr><td>55</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source_2006" 
 		   title="Episode One (engine branch) - Valve Developer Community">Source 2006</a>
@@ -1073,7 +1132,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>リーフごとのアンビエントライト<br>サンプル（HDR）</td>
 	</tr>
 	<tr><td>56</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source_2006" 
 		   title="Episode One (engine branch) - Valve Developer Community">Source 2006</a>
@@ -1082,7 +1141,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>リーフごとのアンビエントライト<br>サンプル（LDR）</td>
 	</tr>
 	<tr><td>57</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source_2006" 
 		   title="Episode One (engine branch) - Valve Developer Community">Source 2006</a>
@@ -1091,7 +1150,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>Xboxで、XZipバージョンのpakファイル<br>廃止されている</td>
 	</tr>
 	<tr><td>58</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source_2006" 
 		   title="Episode One (engine branch) - Valve Developer Community">Source 2006</a>
@@ -1100,7 +1159,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td><i>HDRマップは異なる面データを持つことが<br>ある</i></td>
 	</tr>
 	<tr><td>59</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/4/41/Icon_hl2.png" 
+		<img src="https://developer.valvesoftware.com/w/images/3/38/Hl2-16px.png" 
 		     alt="Half-Life 2 Icon" title="Half-Life 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Source_2006" 
 		   title="Episode One (engine branch) - Valve Developer Community">Source 2006</a>
@@ -1118,7 +1177,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>オーバーレイのフェード距離</td>
 	</tr>
 	<tr><td>61</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/c/c0/L4D-16px.png" 
+		<img src="https://developer.valvesoftware.com/w/images/f/f7/L4d-16px.png" 
 		     alt="Left 4 Dead Icon" title="Left 4 Dead Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Left_4_Dead_(engine_branch)" 
 		   title="Left 4 Dead (engine branch) - Valve Developer Community">Source 2008</a>
@@ -1127,7 +1186,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td>システムレベル設定（このオーバーレイを<br>描画するための最小/最大CPU&GPU）</td>
 	</tr>
 	<tr><td>62</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/9/93/L4D2-16px.png" 
+		<img src="https://developer.valvesoftware.com/w/images/8/8d/L4d2-16px.png" 
 		     alt="Left 4 Dead 2 Icon" title="Left 4 Dead 2 Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Left_4_Dead_(engine_branch)" 
 		   title="Left 4 Dead (engine branch) - Valve Developer Community">Source 2009</a>
@@ -1136,7 +1195,7 @@ Lumpのオフセット（と、それに対応するデータ）は最も近い4
 		<td><b>To do</b></td>
 	</tr>
 	<tr><td>63</td><td>
-		<img src="https://developer.valvesoftware.com/w/images/c/c9/AS-16px.png" 
+		<img src="https://developer.valvesoftware.com/w/images/9/9e/As-16px.png" 
 		     alt="Alien Swarm Icon" title="Alien Swarm Icon">
 		<a href="https://developer.valvesoftware.com/wiki/Alien_Swarm_(engine_branch)" 
 		   title="Alien Swarm (engine branch) - Valve Developer Community">Source 2010</a>
@@ -1995,7 +2054,7 @@ Physcollide Lump **(Lump 29)** にはワールドの物理的なデータが含�
 [Steam Game Cache File（GCF）]: https://developer.valvesoftware.com/wiki/Game_Cache_File "GCF - Valve Developer Community"
 [GCFScape]: https://developer.valvesoftware.com/wiki/GCFScape "GCFScape - Valve Developer Community"
 [VPK]: https://developer.valvesoftware.com/wiki/VPK "VPK - Valve Developer Community"
-[Alien Swarm Icon]: https://developer.valvesoftware.com/w/images/c/c9/AS-16px.png "Alien Swarm Icon"
+[Alien Swarm Icon]: https://developer.valvesoftware.com/w/images/9/9e/As-16px.png "Alien Swarm Icon"
 [GoldSrc]: https://developer.valvesoftware.com/wiki/GoldSrc "GoldSrc - Valve Developer Community"
 [Source BSP File Format/Game-Specific]: https://developer.valvesoftware.com/wiki/Source_BSP_File_Format/Game-Specific "Source BSP File Format/Game-Specific - Valve Developer Community"
 [Vector]: https://developer.valvesoftware.com/wiki/Vector "Vector - Valve Developer Community"
