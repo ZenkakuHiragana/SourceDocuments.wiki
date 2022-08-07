@@ -7,7 +7,8 @@ Valve Developer Communityにある[Source BSP File Formatのページ]を日本�
 
 *この記事は2005年10月の[Rof]による[「The Source Engine BSP File Format」]に基づいており、サービスが停止する前にGeocitiesから取得されています。元のバージョンへのミラーが[ここ]にあります。*  
 
-### 目次
+## 目次
+
 1. [前書き](#introduction)  
 1. [概要](#overview)  
 1. [BSPファイルのヘッダ](#bspheader)  
