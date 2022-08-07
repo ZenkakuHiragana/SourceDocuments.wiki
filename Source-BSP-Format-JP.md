@@ -1,4 +1,4 @@
-### Source BSP Format JP  
+
 Valve Developer Communityにある[Source BSP File Formatのページ]を日本語訳したもの（Google 翻訳 + 分かりやすく）<br>
 面倒くさがった結果機械翻訳もびっくりな謎の訳が出来上がっているかもしれませんがご容赦ください……<br>
 また、読んでてよく分からなかった部分には(?)を置いてます。
