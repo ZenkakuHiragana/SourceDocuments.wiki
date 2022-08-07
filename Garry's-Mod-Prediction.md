@@ -1,4 +1,3 @@
-# Garry's Mod Prediction
 
 This page is a kind of my research notes about the prediction system and useful techniques for GLua coding.
 
