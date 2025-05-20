@@ -257,9 +257,13 @@ In this section, `params` means Vehicle:GetVehicleParameters().
 According to [this][Vehicle Acceleration], the acceleration force 𝐹 is the following:  
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-![Vehicle Acceleration Sum]  
+$\displaystyle F = F_b \sum_{i = 1}^{n_a} \tau_i r_i$
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-![Vehicle Acceleration Fb]  
+$\displaystyle F_b = \frac{60 \mathrm{W_{hp}} \gamma H \eta_g(k) \eta_a}{2 \pi \omega_{\mathrm{max}}}$
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+$= 22350 \cdot \frac{\gamma H \eta_g(k) \eta_a}{2 \pi \omega_{\mathrm{max}}}$
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 𝑛<sub>𝑤</sub> : Wheels per axle  
@@ -285,7 +289,7 @@ W<sub>hp</sub> = 745 : Watt per horse power
 If a desired acceleration 𝑎<sub>ref</sub> (or a desired acceleration force 𝐹<sub>ref</sub> = 𝑚𝑎<sub>ref</sub>) is given, the throttle 𝛾 will be the following:  
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-![Vehicle Desired Throttle]  
+$\displaystyle \gamma=\frac{F_{\mathrm{ref}}}{F_{\mathrm{max}}}=\frac{ma_{\mathrm{ref}}}{F_{\mathrm{max}}}$
 
 where 𝐹<sub>max</sub> is 𝐹(𝛾 = 1).  
 Note that the direction of 𝐹 is always the forward vector of the vehicle (Vehicle:GetAngles():Forward()).
@@ -319,6 +323,3 @@ They assume that 1 Hammer Unit is 1 inch, actually 1/16 feet though.
 [PHYCollision]: https://developer.valvesoftware.com/wiki/PHY#Collision_data_sections "PHY - Valve Developer Community"
 [Dimensions]: https://developer.valvesoftware.com/wiki/Dimensions "Dimensions - Valve Developer Community"
 [Vehicle Acceleration]: https://github.com/DrChat/Gmod-vphysics/blob/master/src/Physics_VehicleController.cpp#L563-L575 "Gmod-vphysics/Physics_VehicleController.cpp at master - DrChat/Gmod-vphysics"
-[Vehicle Acceleration Sum]: https://chart.apis.google.com/chart?cht=tx&chl=\displaystyle%20F=F_b\sum_{i=1}^{n_a}\tau_i%20r_i "F = F_b ∑ τ_i r_i"
-[Vehicle Acceleration Fb]: https://chart.apis.google.com/chart?cht=tx&chl=\begin{eqnarray}F_b%26=%26\frac{60\mathrm{W_{hp}}\gamma%20H\eta_g(k)\eta_a}{2\pi\omega_{\mathrm{max}}}%5C%5C%26=%2622350\cdot\frac{\gamma%20H\eta_g(k)\eta_a}{2\pi\omega_{\mathrm{max}}}\end{eqnarray} "F_b = ( 60W_hp γ H η_g(k) η_a ) / ( 2π ω_max ) = 22350⋅( γ H η_g(k) η_a ) / ( 2π ω_max ) "
-[Vehicle Desired Throttle]: https://chart.apis.google.com/chart?cht=tx&chl=\displaystyle%20\gamma=\frac{F_{\mathrm{ref}}}{F_{\mathrm{max}}}=\frac{ma_{\mathrm{ref}}}{F_{\mathrm{max}}} "γ = F_ref / F_max = ( m a_ref ) / F_max"
