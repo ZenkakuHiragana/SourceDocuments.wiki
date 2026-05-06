@@ -1,0 +1,194 @@
+## Pixel Shader Constants
+
+Some parameters are only available when we draw VertexLitGeneric first, then use Screenspace_General.
+
+- c0 $c0_xyzw from VMT
+- c1 $c1_xyzw from VMT
+- c2 $c2_xyzw from VMT
+- c3 $c3_xyzw from VMT
+- c4 $basetexture size (x: 1 / width, y: 1 / height, z: 0, w: 0)
+- c5 $texture1 size (x: 1 / width, y: 1 / height, z: 0, w: 0)
+- c6 $texture2 size (x: 1 / width, y: 1 / height, z: 0, w: 0)
+- c7 $texture3 size (x: 1 / width, y: 1 / height, z: 0, w: 0)
+- c8 `cAmbientCube[4]`
+- c9 `cAmbientCube[5]`
+- c10 xyz: g_EyePos w: probably unused
+- c11 `g_ViewProjMatrix` column 0 from $viewprojmat
+- c12 `g_ViewProjMatrix` column 1
+- c13 `g_ViewProjMatrix` column 2
+- c14 `g_ViewProjMatrix` column 3
+- c15 `g_InvViewProjMatrix` column 0 from $invviewprojmat
+- c16 `g_InvViewProjMatrix` column 1
+- c17 `g_InvViewProjMatrix` column 2
+- c18 `g_InvViewProjMatrix` column 3
+- c19 `g_FresnelSpecParams`
+    - `g_FresnelSpecParams.xyz` = g_FresnelRanges (not equal to $phongfresnelranges)
+    - `g_FresnelSpecParams.w` = $phongboost
+- c20 `cLightInfo[0].color`
+- c21 `cLightInfo[0].pos`
+- c22 `cLightInfo[1].color` g_FlashlightAttenuationFactors (if $phong = 0)
+- c23 `cLightInfo[1].pos` g_FlashlightPos (if $phong = 0)
+- c24 `cLightInfo[2].color` g_FlashlightWorldToTexture column 0 (if $phong = 0)
+- c25 `cLightInfo[2].pos` g_FlashlightWorldToTexture column 1 (if $phong = 0)
+- c26 `g_SpecularRimParams` g_FlashlightWorldToTexture column 2 (if $phong = 0)
+    - if $phong = 1
+        - `g_SpecularRimParams.xyz` = $phongtint if $rimlight = 0
+        - `g_SpecularRimParams.w` = $rimlightexponent if $rimlight = 1
+- c27
+    - if $phong = 0
+        - g_FlashlightWorldToTexture column 3
+    - if $phong = 1
+        - `g_ShaderControls.x` = $basemapalphaphongmask
+        - `g_ShaderControls.y` = Unused
+        - `g_ShaderControls.z` = $blendtintcoloroverbase
+        - `g_ShaderControls.w` = $invertphongmask
+- c28 `cFlashlightColor`
+    - `cFlashlightColor.w` = `flFlashlightNoLambertValue` = 0.0 or 2.0
+- c29 `g_LinearFogColor`
+- c30 `HDRParams`
+    - `HDRParams.x` = TonemapScale exposure scale (bounded by tonemap controller's min/max)
+    - `HDRParams.y` = LightmapScale 16 in HDR, 4.59479 in LDR
+    - `HDRParams.z` = EnvmapScale 16 in HDR, 1 in LDR
+    - `HDRParams.w` = GammaScale gamma = pow(TonemapScale, 1.0 / 2.2)
+- c31 `cFlashlightScreenScale`
+    - `cFlashlightScreenScale.x`
+    - `cFlashlightScreenScale.y`
+    - `cFlashlightScreenScale.z` Unused
+    - `cFlashlightScreenScale.w` Unused
+
+## Vertex Shader Constants
+
+- c0 cConstants0
+- c1 cConstants1
+- c2 cEyePos_WaterHeightW
+- c3 cObsoleteLightIndex
+- c4 cModelViewProj column 0
+- c5 cModelViewProj column 1
+- c6 cModelViewProj column 2
+- c7 cModelViewProj column 3
+- c8 cViewProj column 0
+- c9 cViewProj column 1
+- c10 cViewProj column 2
+- c11 cViewProj column 3
+- c12 SHADER_SPECIFIC_CONST_12
+- c13 cFlexScale
+- c14 SHADER_SPECIFIC_CONST_10
+- c15 SHADER_SPECIFIC_CONST_11
+- c16 cFogParams
+- c17 cViewModel column 0
+- c18 cViewModel column 1
+- c19 cViewModel column 2
+- c20 cViewModel column 3
+- c21 `cAmbientCubeX[0]`
+- c22 `cAmbientCubeX[1]`
+- c23 `cAmbientCubeY[0]`
+- c24 `cAmbientCubeY[1]`
+- c25 `cAmbientCubeZ[0]`
+- c26 `cAmbientCubeZ[1]`
+- c27 `cLightInfo[0].color`
+- c28 `cLightInfo[0].dir`
+- c29 `cLightInfo[0].pos`
+- c30 `cLightInfo[0].spotParams`
+- c31 `cLightInfo[0].atten`
+- c32 `cLightInfo[1].color`
+- c33 `cLightInfo[1].dir`
+- c34 `cLightInfo[1].pos`
+- c35 `cLightInfo[1].spotParams`
+- c36 `cLightInfo[1].atten`
+- c37 `cLightInfo[2].color`
+- c38 `cLightInfo[2].dir`
+- c39 `cLightInfo[2].pos`
+- c40 `cLightInfo[2].spotParams`
+- c41 `cLightInfo[2].atten`
+- c42 `cLightInfo[3].color`
+- c43 `cLightInfo[3].dir`
+- c44 `cLightInfo[3].pos`
+- c45 `cLightInfo[3].spotParams`
+- c46 `cLightInfo[3].atten`
+- c47 cModulationColor
+- c48 SHADER_SPECIFIC_CONST_0
+- c49 SHADER_SPECIFIC_CONST_1
+- c50 SHADER_SPECIFIC_CONST_2
+- c51 SHADER_SPECIFIC_CONST_3
+- c52 SHADER_SPECIFIC_CONST_4
+- c53 SHADER_SPECIFIC_CONST_5
+- c54 SHADER_SPECIFIC_CONST_6
+- c55 SHADER_SPECIFIC_CONST_7
+- c56 SHADER_SPECIFIC_CONST_8
+- c57 SHADER_SPECIFIC_CONST_9
+- c58 `cModel[0]` column 0
+- c59 `cModel[0]` column 1
+- c60 `cModel[0]` column 2
+- c61 `cModel[0]` column 3
+
+## Vertex Shader Input Semantics
+
+Known facts about Screenspace_General and Screenspace_General_8Tex called from `IMesh:Draw` and `IMesh:DrawSkinned`.
+
+- Available up to **16** input registers, i.e. we can select up to 16 semantics as vertex shader input.
+- `BINORMAL[n]` Binormal, float4
+    - Inference: `BINORMAL0` may be available, but there is probably no usable path to feed it through `IMesh`.
+    - Quoted: public documentation says `mesh.TangentT` feeds this value. It is actually delivered by `LightmappedGeneric`.
+- `BLENDINDICES[n]` Blend indices, uint
+    - Confirmed: `n = 0` becomes available when the second argument to `Mesh` (`boneWeights`) is `2`.
+    - Confirmed: with `IMesh:DrawSkinned`, values corresponding to `mesh.BoneData(slot, id, weight)` can be read from `BLENDINDICES0`.
+    - Confirmed: the value for `slot = 0` is stored in `BLENDINDICES0.z`, and the value for `slot = 1` is stored in `BLENDINDICES0.y`.
+    - Confirmed: shader-visible values are normalized like RGB color channels; the raw value is the Lua-side integer multiplied by `1.0 / 255.0`.
+    - Confirmed: after applying the Source SDK `D3DCOLORtoUBYTE4` helper, the Lua-side indices are recovered as `float4(slot0, slot1, 0, 0)`.
+    - Confirmed: `mesh.BoneData(2, id, weight)` raises an error.
+- `BLENDWEIGHT[n]` Blend weights, float
+    - Confirmed: `n = 0` becomes available when the second argument to `Mesh` (`boneWeights`) is `2`.
+    - Confirmed: with `IMesh:DrawSkinned`, values corresponding to `mesh.BoneData(slot, id, weight)` can be read from `BLENDWEIGHT0`.
+    - Confirmed: the value for `slot = 0` is stored in `BLENDWEIGHT0.x`, and the value for `slot = 1` is stored in `BLENDWEIGHT0.y`.
+- `COLOR[n]` Diffuse and specular color, float4
+    - Confirmed: `n = 0` is relatively straightforward. With `$vertexcolor = 1` and `$vertexalpha = 1`, values passed to `mesh.Color` are normalized to `0.0f` through `1.0f` and delivered to the shader.
+    - Quoted: public documentation says `n = 1` is fed through `mesh.Specular`.
+    - Inference: the `IMesh + Screenspace_General` path currently does not appear to expose `COLOR1`.
+- `NORMAL[n]` Normal vector, float4
+    - Confirmed: `n = 0` is available. With `$vertexnormal = 1`, values passed to `mesh.Normal` are delivered to the shader as `float3` values.
+- `POSITION[n]` Vertex position in object space, float4
+    - Confirmed: `n = 0` is available. Values passed to `mesh.Position` are delivered to the shader as `float3` values.
+- `POSITIONT` Transformed vertex position, float4
+    - Untested.
+- `PSIZE[n]` Point size, float
+    - Untested.
+    - Inference: this may become relevant when using `mesh.Begin(MATERIAL_POINTS)`.
+- `TANGENT[n]` Tangent, float4
+    - Inference: `TANGENT0` may be available, but there is probably no usable path to feed it through `IMesh`.
+    - Quoted: public documentation says this can be fed through `mesh.TangentS` or `mesh.UserData`. It is actually delivered by `LightmappedGeneric`.
+- `TEXCOORD[n]` Texture coordinates, float4
+    - Confirmed: the number of components set by `$tcsize[n]` is delivered to the shader. If it is `4`, the shader receives a `float4`.
+    - Confirmed: values passed to `mesh.TexCoord(n, x, y, z, w)` are delivered to the matching shader input.
+
+### Open Input Questions
+
+- `COLOR1`
+    - Confirmed absent in the current `IMesh + Screenspace_General_8Tex` probe presets, including `IMesh:Draw`, `IMesh:DrawSkinned`, and the `Entity:DrawModel()` / `ENTITY:GetRenderMesh` route that returns the same `IMesh`.
+    - Quoted: public documentation describes `mesh.Specular` as the likely source, but the route still appears to require a vertex format path that exposes specular color.
+    - Untested: a normal studio model drawn through `Entity:DrawModel()` with a `Screenspace_General` material may expose a different vertex format.
+- `TANGENT0` and `BINORMAL0`
+    - Confirmed absent in the current `IMesh + Screenspace_General_8Tex` probe presets, including the `mesh.TangentS`, `mesh.TangentT`, and `mesh.UserData` attempts.
+    - Quoted: public documentation describes `mesh.TangentS`, `mesh.TangentT`, and `mesh.UserData` as possible tangent-related data paths, and `LightmappedGeneric` can receive tangent/binormal data.
+    - Untested: a normal studio model drawn through `Entity:DrawModel()` with the dedicated model probe shader may expose model-authored tangent/binormal data.
+- `BLENDWEIGHT1` and `BLENDINDICES1`
+    - Confirmed absent in the current `IMesh` route when `Mesh(..., 2)` is used.
+    - Inference: the Lua API path exposes two explicit bone weights through `BLENDWEIGHT0`; any third weight is shader-side reconstruction rather than a separate vertex input.
+- `POSITIONT` and `PSIZE[n]`
+    - Untested in the current probe flow.
+
+## Vertex Shader Output Semantics
+
+- It has **10 + 1** output registers:
+    - **10** `float4` registers
+    - **1** additional `float` register
+- `COLOR[n]` Diffuse or specular color, float4
+- `FOG` Vertex fog, float
+- `POSITION[n]` Position of a vertex in homogeneous space, float4
+    - Quoted from Microsoft Learn:
+        - Compute position in screen-space by dividing (x,y,z) by w.
+        - Every vertex shader must write out a parameter with this semantic.
+        - For Direct3D 10 and later, use SV_Position instead.
+- `PSIZE` Point size, float
+    - Confirmed: point size when `mesh.Begin(MATERIAL_POINTS)` is used.
+    - Inference: the upper limit is probably around 16 pixels.
+- `TESSFACTOR[n]` Tessellation factor, float
