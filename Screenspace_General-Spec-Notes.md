@@ -178,9 +178,9 @@ Known facts about Screenspace_General and Screenspace_General_8Tex called from `
 
 ## Vertex Shader Output Semantics
 
-- It has **10 + 1** output registers:
-    - **10** `float4` registers
-    - **1** additional `float` register
+- It has **11 + 1** output registers:
+    - **11** `float4` registers
+    - **1** additional `float` register for `PSIZE0`
 - `COLOR[n]` Diffuse or specular color, float4
 - `FOG` Vertex fog, float
 - `POSITION[n]` Position of a vertex in homogeneous space, float4
